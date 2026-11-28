@@ -33,7 +33,21 @@ type Strings = {
   nav: NavItem[]; // primary nav (the Contact CTA is separate)
   footerExtraNav: NavItem[];
   header: { contact: string; openMenu: string; closeMenu: string };
-  footer: { explore: string; rights: string; kwDisclaimer: string };
+  footer: {
+    explore: string;
+    rights: string;
+    kwDisclaimer: string;
+    newsletter: {
+      heading: string;
+      body: string;
+      placeholder: string;
+      button: string;
+      sending: string;
+      success: string;
+      genericError: string;
+      networkError: string;
+    };
+  };
   post: {
     minRead: string;
     chapter: string;
@@ -114,6 +128,16 @@ export const strings: Record<Lang, Strings> = {
       rights: "All rights reserved.",
       kwDisclaimer:
         "Keller Williams Realty, Inc., a franchise company, is an Equal Opportunity Employer and supports the Fair Housing Act. Each Keller Williams® office is independently owned and operated.",
+      newsletter: {
+        heading: "Notes from the archive",
+        body: "New posts on Monterey County history and real estate, roughly twice a month. No spam.",
+        placeholder: "you@email.com",
+        button: "Join",
+        sending: "...",
+        success: "You're on the list.",
+        genericError: "Something went wrong. Try again.",
+        networkError: "Couldn't reach the server. Try again in a moment.",
+      },
     },
     post: {
       minRead: "min read",
@@ -222,6 +246,16 @@ export const strings: Record<Lang, Strings> = {
       rights: "Todos los derechos reservados.",
       kwDisclaimer:
         "Keller Williams Realty, Inc., una empresa de franquicias, es un empleador que ofrece igualdad de oportunidades y apoya la Ley de Vivienda Justa (Fair Housing Act). Cada oficina de Keller Williams® es de propiedad y operación independientes.",
+      newsletter: {
+        heading: "Notas desde el archivo",
+        body: "Nuevas publicaciones sobre la historia del condado de Monterey y bienes raíces, más o menos dos veces al mes. Sin spam.",
+        placeholder: "su@correo.com",
+        button: "Unirse",
+        sending: "...",
+        success: "Ya está en la lista.",
+        genericError: "Algo salió mal. Inténtelo de nuevo.",
+        networkError: "No se pudo conectar con el servidor. Inténtelo de nuevo en un momento.",
+      },
     },
     post: {
       minRead: "min de lectura",

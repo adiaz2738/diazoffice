@@ -54,11 +54,20 @@ export function ContactForm({ lang = "en" }: { lang?: Lang }) {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+      {/* Honeypot: hidden from real visitors, so any filled-in value means a bot. */}
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute left-[-9999px] h-0 w-0 opacity-0"
+      />
       <div className="grid sm:grid-cols-2 gap-5">
-        <Field label={t.name} name="name" required />
-        <Field label={t.phone} name="phone" type="tel" />
+        <Field label={t.name} name="name" required maxLength={100} />
+        <Field label={t.phone} name="phone" type="tel" maxLength={40} />
       </div>
-      <Field label={t.email} name="email" type="email" required />
+      <Field label={t.email} name="email" type="email" required maxLength={254} />
       <div>
         <label htmlFor="message" className="label-tag mb-2 block">
           {t.message}
@@ -68,6 +77,7 @@ export function ContactForm({ lang = "en" }: { lang?: Lang }) {
           name="message"
           required
           rows={5}
+          maxLength={5000}
           className="w-full border border-line bg-paper px-3 py-2 text-sm focus:border-ink resize-y"
         />
       </div>
@@ -94,11 +104,13 @@ function Field({
   name,
   type = "text",
   required = false,
+  maxLength,
 }: {
   label: string;
   name: string;
   type?: string;
   required?: boolean;
+  maxLength?: number;
 }) {
   return (
     <div>
@@ -110,6 +122,7 @@ function Field({
         name={name}
         type={type}
         required={required}
+        maxLength={maxLength}
         className="w-full border border-line bg-paper px-3 py-2 text-sm focus:border-ink"
       />
     </div>

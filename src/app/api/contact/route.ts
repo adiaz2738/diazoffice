@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase";
+import { deliverLead } from "@/lib/deliver-lead";
+
+const LIMITS = { name: 100, email: 254, phone: 40, message: 5000 };
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
@@ -8,21 +10,40 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Missing required fields." }, { status: 400 });
   }
 
-  const { name, email, phone, message } = body;
+  // Hidden honeypot field: real visitors never fill this in. A bot that does
+  // gets a fake success with no further processing.
+  if (typeof body.website === "string" && body.website.trim() !== "") {
+    return NextResponse.json({ ok: true });
+  }
 
-  if (!name.trim() || !email.trim() || !message.trim()) {
+  const name = body.name.trim();
+  const email = body.email.trim();
+  const phone = typeof body.phone === "string" ? body.phone.trim() : "";
+  const message = body.message.trim();
+
+  if (!name || !email || !message) {
     return NextResponse.json({ error: "Name, email, and message are required." }, { status: 400 });
   }
 
-  const { error } = await supabase.from("contact_submissions").insert({
-    name: name.trim(),
-    email: email.trim(),
-    phone: typeof phone === "string" ? phone.trim() : null,
-    message: message.trim(),
+  if (
+    name.length > LIMITS.name ||
+    email.length > LIMITS.email ||
+    phone.length > LIMITS.phone ||
+    message.length > LIMITS.message
+  ) {
+    return NextResponse.json({ error: "One of the fields is too long." }, { status: 400 });
+  }
+
+  const { ok } = await deliverLead({
+    type: "contact",
+    name,
+    email,
+    phone: phone || undefined,
+    message,
+    source: "contact-form",
   });
 
-  if (error) {
-    console.error("Supabase insert error (contact_submissions):", error.message);
+  if (!ok) {
     return NextResponse.json(
       { error: "Couldn't save your message. Please try again or email directly." },
       { status: 500 }

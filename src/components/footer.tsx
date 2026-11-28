@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 import { strings, type Lang } from "@/lib/i18n";
+import { NewsletterForm } from "@/components/newsletter-form";
 
 export function Footer({
   lang = "en",
@@ -13,7 +14,7 @@ export function Footer({
   const s = strings[lang];
   return (
     <footer className="border-t border-line mt-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 py-14 grid gap-12 md:grid-cols-2">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 py-14 grid gap-12 md:grid-cols-3">
         <div>
           <Image
             src="/diazoffice-logo.svg"
@@ -48,6 +49,12 @@ export function Footer({
             </Link>
           ))}
         </nav>
+
+        <div>
+          <span className="label-tag mb-2 block">{s.footer.newsletter.heading}</span>
+          <p className="text-sm text-muted mb-3 max-w-xs">{s.footer.newsletter.body}</p>
+          <NewsletterForm lang={lang} />
+        </div>
       </div>
 
       <div className="border-t border-line">
