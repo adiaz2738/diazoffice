@@ -1,28 +1,29 @@
 import { NextResponse } from "next/server";
 import { deliverLead } from "@/lib/deliver-lead";
+import { cleanExtras, looksLikeBot } from "@/lib/lead-fields";
 
 const LIMITS = { name: 100, email: 254, phone: 40, message: 5000 };
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
 
-  if (!body || typeof body.name !== "string" || typeof body.email !== "string" || typeof body.message !== "string") {
+  if (!body || typeof body.name !== "string" || typeof body.email !== "string") {
     return NextResponse.json({ error: "Missing required fields." }, { status: 400 });
   }
 
-  // Hidden honeypot field: real visitors never fill this in. A bot that does
-  // gets a fake success with no further processing.
-  if (typeof body.website === "string" && body.website.trim() !== "") {
+  // Honeypot filled in, or sent within 2 seconds of the form loading: a bot.
+  // It gets a fake success and nothing is delivered.
+  if (looksLikeBot(body)) {
     return NextResponse.json({ ok: true });
   }
 
   const name = body.name.trim();
   const email = body.email.trim();
   const phone = typeof body.phone === "string" ? body.phone.trim() : "";
-  const message = body.message.trim();
+  const message = typeof body.message === "string" ? body.message.trim() : "";
 
-  if (!name || !email || !message) {
-    return NextResponse.json({ error: "Name, email, and message are required." }, { status: 400 });
+  if (!name || !email.includes("@")) {
+    return NextResponse.json({ error: "Name and a valid email are required." }, { status: 400 });
   }
 
   if (
@@ -39,8 +40,9 @@ export async function POST(request: Request) {
     name,
     email,
     phone: phone || undefined,
-    message,
+    message: message || undefined,
     source: "contact-form",
+    ...cleanExtras(body, "contact"),
   });
 
   if (!ok) {

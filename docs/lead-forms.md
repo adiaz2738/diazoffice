@@ -1,7 +1,8 @@
 # Lead forms (contact + newsletter)
 
-Both forms on the site — the contact form at `/contact` and the newsletter
-signup in the footer — submit to their own API route, which hands the lead to
+The forms on the site (the contact form at `/contact` and `/es/contacto`, the
+newsletter signup in the footer, and the "Not ready to talk yet?" signup on the
+contact page) submit to their own API route, which hands the lead to
 a single shared helper: `src/lib/deliver-lead.ts`. That helper delivers the
 lead to whichever target(s) are configured and never fails silently.
 
@@ -35,6 +36,11 @@ non-empty, the route returns `{ ok: true }` immediately and does nothing
 else — no validation, no delivery, no log. This is intentional: don't let a
 bot learn its submission was rejected.
 
+**Minimum fill time.** Each form records when it first rendered and sends the
+elapsed time as `fillMs`. Anything under 2 seconds is treated exactly like the
+honeypot. A request with no `fillMs` (like the curl tests below) is not
+blocked. `fillMs` and `website` are never forwarded.
+
 ## Field limits
 
 Enforced server-side (and mirrored as `maxLength` on the inputs for UX):
@@ -44,10 +50,12 @@ Enforced server-side (and mirrored as `maxLength` on the inputs for UX):
 | name    | 100 chars    |
 | email   | 254 chars    |
 | phone   | 40 chars     |
-| message | 5,000 chars  |
+| message | 5,000 chars (optional) |
+| page    | 200 chars, path only |
+| campaign | 60 chars, letters, digits, `-` and `_` |
 
-The newsletter form only collects `email`, so only the 254-char limit
-applies there.
+Contact requires `name` and `email`; phone, timeframe and message are optional.
+The newsletter form requires `email`; first name (100 chars) is optional.
 
 ## Payload shape
 
@@ -58,14 +66,32 @@ left out of the object entirely, not sent as `null`):
 ```ts
 type LeadPayload = {
   type: "contact" | "newsletter";
-  name?: string;       // contact only
+  name?: string;        // contact: required. newsletter: optional first name
   email: string;
   phone?: string;       // contact only, omitted if left blank
-  message?: string;     // contact only
-  source: string;       // "contact-form" or "newsletter-footer"
+  message?: string;     // contact only, omitted if left blank
+  source: string;       // "contact-form", "newsletter-footer" or "newsletter-contact"
   submittedAt: string;  // ISO 8601, set server-side
+
+  // Optional, sent only when they have a value
+  interests?: Array<"buying" | "selling" | "relocating" | "investing" | "exploring">; // contact
+  timeframe?: "0-3" | "3-6" | "6-12" | "exploring";  // contact, months until they plan to move
+  newsletterOptIn?: true;                             // contact, only when the box is checked
+  newsletterTopics?: Array<"market_updates" | "blog" | "listings">; // newsletter
+  lang?: "en" | "es";   // language of the page the form was on
+  page?: string;        // path the form was sent from, e.g. "/es/contacto"
+  campaign?: string;    // from ?src= or ?utm_campaign= on the first page of the visit, lowercase
 };
 ```
+
+Allowed values live in `src/lib/lead-fields.ts`, which both the forms and the
+API routes use. Values that aren't on those lists are dropped on the server and
+never forwarded. To add a new signup box, add its `source` value there.
+
+**Campaign codes.** QR codes and social links point at any page with
+`?src=<code>`, e.g. `diazoffice.com/?src=qr-oh-1205`. The footer form (on every
+page) saves the first code of the visit in `sessionStorage`, so it is still
+attached when the visitor signs up or sends the contact form on a later page.
 
 **Contact form example:**
 
@@ -77,18 +103,28 @@ type LeadPayload = {
   "phone": "831-555-0100",
   "message": "Interested in touring a home in Pacific Grove this weekend.",
   "source": "contact-form",
-  "submittedAt": "2026-11-28T18:04:12.000Z"
+  "submittedAt": "2026-11-28T18:04:12.000Z",
+  "interests": ["buying", "relocating"],
+  "timeframe": "3-6",
+  "newsletterOptIn": true,
+  "lang": "en",
+  "page": "/contact",
+  "campaign": "qr-oh-1205"
 }
 ```
 
-**Newsletter example** (no `name`, `phone`, or `message` keys at all):
+**Newsletter example** (no `phone` or `message` keys at all):
 
 ```json
 {
   "type": "newsletter",
+  "name": "Jane",
   "email": "jane@example.com",
   "source": "newsletter-footer",
-  "submittedAt": "2026-11-28T18:04:12.000Z"
+  "submittedAt": "2026-11-28T18:04:12.000Z",
+  "newsletterTopics": ["market_updates", "blog"],
+  "lang": "en",
+  "page": "/blog/history-of-moss-landing"
 }
 ```
 

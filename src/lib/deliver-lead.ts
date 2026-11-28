@@ -1,8 +1,9 @@
 import { supabase } from "@/lib/supabase";
+import type { LeadExtras } from "@/lib/lead-fields";
 
 export type LeadType = "contact" | "newsletter";
 
-export type LeadInput = {
+export type LeadInput = LeadExtras & {
   type: LeadType;
   name?: string;
   email: string;
@@ -28,7 +29,8 @@ async function deliverToSupabase(lead: LeadInput): Promise<boolean> {
     lead.type === "contact"
       ? await supabase
           .from(table)
-          .insert({ name: lead.name, email: lead.email, phone: lead.phone ?? null, message: lead.message })
+          // message is optional on the form now, but the backup table column is NOT NULL.
+          .insert({ name: lead.name, email: lead.email, phone: lead.phone ?? null, message: lead.message ?? "" })
       : await supabase.from(table).insert({ email: lead.email });
 
   if (error) {
@@ -49,7 +51,7 @@ async function deliverToWebhook(lead: LeadInput): Promise<boolean> {
   const secret = process.env.CONTACT_WEBHOOK_SECRET;
 
   // Only include fields that actually apply to this lead type.
-  const payload =
+  const base =
     lead.type === "contact"
       ? {
           type: lead.type,
@@ -59,13 +61,25 @@ async function deliverToWebhook(lead: LeadInput): Promise<boolean> {
           message: lead.message,
           source: lead.source,
           submittedAt: lead.submittedAt,
+          interests: lead.interests,
+          timeframe: lead.timeframe,
+          newsletterOptIn: lead.newsletterOptIn,
         }
       : {
           type: lead.type,
+          name: lead.name,
           email: lead.email,
           source: lead.source,
           submittedAt: lead.submittedAt,
+          newsletterTopics: lead.newsletterTopics,
         };
+
+  // Shared context fields, then drop anything without a value (never send null or "").
+  const payload = Object.fromEntries(
+    Object.entries({ ...base, lang: lead.lang, page: lead.page, campaign: lead.campaign }).filter(
+      ([, v]) => v !== undefined && v !== null && v !== ""
+    )
+  );
 
   try {
     const res = await fetch(url, {

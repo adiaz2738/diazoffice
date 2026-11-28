@@ -2,6 +2,7 @@
 // English in src/content/posts, Spanish in src/content/es/posts.
 // Timeline data (buyer-timeline-data.ts, seller-timeline-data.ts) carries its own en/es text.
 import { primaryNav, type BlogCategorySlug, type PostTopic } from "@/lib/site-config";
+import type { Interest, NewsletterTopic, Timeframe } from "@/lib/lead-fields";
 
 export type Lang = "en" | "es";
 
@@ -46,6 +47,10 @@ type Strings = {
       success: string;
       genericError: string;
       networkError: string;
+      firstName: string;
+      topicsLabel: string;
+      topics: Record<NewsletterTopic, string>;
+      unsubscribe: string;
     };
   };
   post: {
@@ -93,6 +98,11 @@ type Strings = {
     eyebrow: string;
     heading: string;
     direct: string;
+    nextHeading: string;
+    nextBody: string;
+    languageNote: string;
+    softHeading: string;
+    softBody: string;
     form: {
       name: string;
       phone: string;
@@ -104,6 +114,15 @@ type Strings = {
       sentBody: string;
       genericError: string;
       networkError: string;
+      helpHeading: string;
+      interests: Record<Interest, string>;
+      optional: string;
+      timeframe: string;
+      timeframeUnset: string;
+      timeframes: Record<Timeframe, string>;
+      optIn: string;
+      sentNext: string;
+      nextLinks: { buyers: string; sellers: string; blog: string };
     };
   };
   notFound: { heading: string; body: string; back: string };
@@ -137,6 +156,14 @@ export const strings: Record<Lang, Strings> = {
         success: "You're on the list.",
         genericError: "Something went wrong. Try again.",
         networkError: "Couldn't reach the server. Try again in a moment.",
+        firstName: "First name (optional)",
+        topicsLabel: "What would you like to get?",
+        topics: {
+          market_updates: "Market updates",
+          blog: "New blog posts and area history",
+          listings: "Homes for sale",
+        },
+        unsubscribe: "Unsubscribe any time.",
       },
     },
     post: {
@@ -208,6 +235,11 @@ export const strings: Record<Lang, Strings> = {
       eyebrow: "Get in touch",
       heading: "Questions about buying, selling, or just the town: send them over.",
       direct: "Direct",
+      nextHeading: "What happens next",
+      nextBody: "I read every message and reply within a day. If you leave a phone number, I'll usually call.",
+      languageNote: "Hablo español.",
+      softHeading: "Not ready to talk yet?",
+      softBody: "Get a couple of emails a month: local market updates, new guide chapters and a bit of county history.",
       form: {
         name: "Name",
         phone: "Phone",
@@ -219,6 +251,30 @@ export const strings: Record<Lang, Strings> = {
         sentBody: "I'll get back to you shortly, usually within a day.",
         genericError: "Something went wrong. Try again.",
         networkError: "Couldn't reach the server. Try again in a moment.",
+        helpHeading: "What can I help with?",
+        interests: {
+          buying: "Buying",
+          selling: "Selling",
+          relocating: "Relocating to the area",
+          investing: "Investing",
+          exploring: "Just exploring",
+        },
+        optional: "optional",
+        timeframe: "When are you thinking of moving?",
+        timeframeUnset: "Not sure yet",
+        timeframes: {
+          "0-3": "0 to 3 months",
+          "3-6": "3 to 6 months",
+          "6-12": "6 to 12 months",
+          exploring: "Just exploring",
+        },
+        optIn: "Also send me the monthly newsletter.",
+        sentNext: "While you wait:",
+        nextLinks: {
+          buyers: "Read the Buyer's Guide",
+          sellers: "Read the Seller's Guide",
+          blog: "Browse the latest posts",
+        },
       },
     },
     notFound: {
@@ -255,6 +311,14 @@ export const strings: Record<Lang, Strings> = {
         success: "Ya está en la lista.",
         genericError: "Algo salió mal. Inténtelo de nuevo.",
         networkError: "No se pudo conectar con el servidor. Inténtelo de nuevo en un momento.",
+        firstName: "Nombre (opcional)",
+        topicsLabel: "¿Qué le gustaría recibir?",
+        topics: {
+          market_updates: "Noticias del mercado",
+          blog: "Nuevas publicaciones e historia del área",
+          listings: "Casas a la venta",
+        },
+        unsubscribe: "Puede cancelar su suscripción en cualquier momento.",
       },
     },
     post: {
@@ -328,6 +392,11 @@ export const strings: Record<Lang, Strings> = {
       eyebrow: "Comuníquese conmigo",
       heading: "¿Preguntas sobre comprar, vender o simplemente sobre el área? Envíemelas.",
       direct: "Directo",
+      nextHeading: "Qué sigue",
+      nextBody: "Leo cada mensaje y respondo en un día. Si deja su número de teléfono, normalmente le llamo.",
+      languageNote: "También atiendo en inglés.",
+      softHeading: "¿Todavía no está listo para hablar?",
+      softBody: "Reciba un par de correos al mes: noticias del mercado local, nuevos capítulos de las guías y un poco de historia del condado.",
       form: {
         name: "Nombre",
         phone: "Teléfono",
@@ -339,6 +408,30 @@ export const strings: Record<Lang, Strings> = {
         sentBody: "Le responderé pronto, normalmente en un día.",
         genericError: "Algo salió mal. Inténtelo de nuevo.",
         networkError: "No se pudo conectar con el servidor. Inténtelo de nuevo en un momento.",
+        helpHeading: "¿En qué le puedo ayudar?",
+        interests: {
+          buying: "Comprar",
+          selling: "Vender",
+          relocating: "Mudarse al área",
+          investing: "Invertir",
+          exploring: "Solo estoy explorando",
+        },
+        optional: "opcional",
+        timeframe: "¿Cuándo piensa mudarse?",
+        timeframeUnset: "Todavía no sé",
+        timeframes: {
+          "0-3": "De 0 a 3 meses",
+          "3-6": "De 3 a 6 meses",
+          "6-12": "De 6 a 12 meses",
+          exploring: "Solo estoy explorando",
+        },
+        optIn: "Envíeme también el boletín mensual.",
+        sentNext: "Mientras tanto:",
+        nextLinks: {
+          buyers: "Lea la Guía del Comprador",
+          sellers: "Lea la Guía del Vendedor",
+          blog: "Vea las publicaciones más recientes",
+        },
       },
     },
     notFound: {
