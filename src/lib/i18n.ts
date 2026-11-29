@@ -60,6 +60,7 @@ type Strings = {
     sources: string;
     backTo: (hubTitle: string) => string;
     updated: string;
+    shortAnswer: string;
     home: string;
     faqHeading: string;
     relatedHeading: string;
@@ -184,6 +185,7 @@ export const strings: Record<Lang, Strings> = {
       sources: "Sources",
       backTo: (hubTitle) => `Back to the ${hubTitle}`,
       updated: "Updated",
+      shortAnswer: "Short answer",
       home: "Home",
       faqHeading: "Common questions",
       relatedHeading: "Related reading",
@@ -368,6 +370,7 @@ export const strings: Record<Lang, Strings> = {
       sources: "Fuentes",
       backTo: (hubTitle) => `Volver a la ${hubTitle}`,
       updated: "Actualizado",
+      shortAnswer: "En resumen",
       home: "Inicio",
       faqHeading: "Preguntas frecuentes",
       relatedHeading: "Lecturas relacionadas",

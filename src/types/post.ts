@@ -26,6 +26,7 @@ export type PostFrontmatter = {
   chapter?: number; // position within a guide (see src/lib/guides.ts), unset for non-guide posts
   neighborhood?: string; // matches a Neighborhood["slug"] in src/lib/neighborhoods-data.ts, for the /neighborhoods cards
   related?: string[]; // slugs to show first under "Related reading" (same language); the rest are picked automatically
+  shortAnswer?: string; // 2-3 sentence direct answer shown under the title (the passage search engines and AI tools quote)
   faq?: { q: string; a: string }[]; // optional Q&A shown near the end of the post and marked up as FAQPage schema
   translationOf?: string; // Spanish posts only (src/content/es/posts): slug of the English post this translates
 };

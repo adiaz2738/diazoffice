@@ -145,6 +145,13 @@ export function PostArticle({
         </div>
       )}
 
+      {post.shortAnswer && (
+        <div className="mt-8 border-l-2 border-kw-red pl-5">
+          <p className="label-tag label-tag--accent mb-2">{t.shortAnswer}</p>
+          <p className="text-lg leading-relaxed">{post.shortAnswer}</p>
+        </div>
+      )}
+
       {post.timeline && post.timeline.length > 0 && post.timelinePlacement === "top" && (
         post.timelineStyle === "horizontal" ? (
           <PostTimelineHorizontal entries={post.timeline} lang={lang} />
