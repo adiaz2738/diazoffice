@@ -1,4 +1,5 @@
 import { Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { siteConfig } from "@/lib/site-config";
@@ -42,6 +43,8 @@ export function RootShell({ lang, children }: { lang: Lang; children: React.Reac
         <Header lang={lang} switchMap={getLanguageSwitchMap(lang)} nav={getNav(lang)} />
         <main className="flex-1">{children}</main>
         <Footer lang={lang} nav={getNav(lang)} />
+        {/* Vercel Web Analytics: page views and referrers, no cookies. Enabled in the Vercel dashboard. */}
+        <Analytics />
       </body>
     </html>
   );
