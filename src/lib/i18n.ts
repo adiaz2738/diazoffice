@@ -257,7 +257,7 @@ export const strings: Record<Lang, Strings> = {
       empty: "Nothing in this category yet — check back soon.",
     },
     home: {
-      heroAlt: "Monterey Peninsula coastline",
+      heroAlt: "Waves rolling onto Carmel Beach under a Monterey cypress",
       eyebrow: "Monterey County, California",
       heading: "The history behind the Monterey Peninsula.",
       intro: "Real estate in Monterey County from a local who loves the history.",
@@ -443,7 +443,7 @@ export const strings: Record<Lang, Strings> = {
       empty: "Todavía no hay nada en esta categoría. Vuelva pronto.",
     },
     home: {
-      heroAlt: "Costa de la península de Monterey",
+      heroAlt: "Olas en la playa de Carmel bajo un ciprés de Monterey",
       eyebrow: "Condado de Monterey, California",
       heading: "La historia detrás de la península de Monterey.",
       intro:

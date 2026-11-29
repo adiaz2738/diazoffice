@@ -23,14 +23,29 @@ export default function SpanishHome() {
     <>
       <section className="relative overflow-hidden border-b border-line">
         <Image
-          src="/images/hero/monterey-hero.jpg"
+          src="/images/hero/carmel-beach-hero.jpg"
           alt={s.home.heroAlt}
           fill
           priority
           className="object-cover -z-20"
-          style={{ objectPosition: "center 45%" }}
+          style={{ objectPosition: "center 55%" }}
         />
-        <div className="absolute inset-0 -z-10 bg-paper/80" />
+        {/* Looping hero video over the photo. The photo stays underneath, so the page
+            paints just as fast, and visitors with reduced motion only see the photo. */}
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover -z-20 motion-reduce:hidden"
+          style={{ objectPosition: "center 55%" }}
+        >
+          <source src="/videos/hero/carmel-beach.webm" type="video/webm" />
+          <source src="/videos/hero/carmel-beach.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 -z-10 bg-paper/80 sm:bg-transparent sm:bg-linear-to-r sm:from-paper/90 sm:via-paper/80 sm:via-40% sm:to-paper/35" />
         <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 pt-20 pb-16 sm:pt-28 sm:pb-24">
           <p className="label-tag label-tag--accent mb-5">{s.home.eyebrow}</p>
           <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.05] max-w-3xl">
