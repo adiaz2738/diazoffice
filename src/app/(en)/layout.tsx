@@ -7,6 +7,8 @@ const ogImageAlt = "Diaz Office, Monterey County real estate";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  // Bing Webmaster Tools ownership check. Keep it, or the site becomes unverified.
+  verification: { other: { "msvalidate.01": "87ED8D1EFBAB06F95BFCE5DA4DA2D557" } },
   title: {
     default: `${siteConfig.name} | ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.name}`,
