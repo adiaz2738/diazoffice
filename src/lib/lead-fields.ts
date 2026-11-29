@@ -13,7 +13,7 @@ export type NewsletterTopic = (typeof NEWSLETTER_TOPICS)[number];
 
 /** Allowed `source` values. Add a new one here when a new form goes on the site (60 chars max). */
 export const CONTACT_SOURCES = ["contact-form"] as const;
-export const NEWSLETTER_SOURCES = ["newsletter-footer", "newsletter-contact"] as const;
+export const NEWSLETTER_SOURCES = ["newsletter-footer", "newsletter-contact", "newsletter-post"] as const;
 
 export type NewsletterSource = (typeof NEWSLETTER_SOURCES)[number];
 

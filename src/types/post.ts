@@ -13,6 +13,7 @@ export type PostFrontmatter = {
   title: string;
   excerpt: string;
   date: string; // ISO format: 2026-03-14
+  updated?: string; // ISO; set when the content is meaningfully revised (new stats, rule changes). Shown on the page and in schema.
   category: BlogCategorySlug;
   topic?: PostTopic; // "buying" | "selling", replaces the category label on cards and the post page
   coverImage?: string;
@@ -24,6 +25,8 @@ export type PostFrontmatter = {
   timelineStyle?: "simple" | "horizontal"; // defaults to "simple" when unset
   chapter?: number; // position within a guide (see src/lib/guides.ts), unset for non-guide posts
   neighborhood?: string; // matches a Neighborhood["slug"] in src/lib/neighborhoods-data.ts, for the /neighborhoods cards
+  related?: string[]; // slugs to show first under "Related reading" (same language); the rest are picked automatically
+  faq?: { q: string; a: string }[]; // optional Q&A shown near the end of the post and marked up as FAQPage schema
   translationOf?: string; // Spanish posts only (src/content/es/posts): slug of the English post this translates
 };
 

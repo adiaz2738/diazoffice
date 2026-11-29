@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const postRoutes = getAllPosts().map((post) => ({
     url: abs(getPostPath(post)),
-    lastModified: new Date(post.date),
+    lastModified: new Date(post.updated ?? post.date),
   }));
 
   // Spanish posts are standalone entries; those with a visible English original link both ways.
@@ -36,12 +36,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const spanishRoutes = spanishPosts.map((post) => {
     const esPath = getPostPath(post, "es");
     const en = getEnglishTranslation(post);
-    if (!en) return { url: abs(esPath), lastModified: new Date(post.date) };
+    if (!en) return { url: abs(esPath), lastModified: new Date(post.updated ?? post.date) };
     const enPath = getPostPath(en);
     twinByEnglishPath.set(enPath, esPath);
     return {
       url: abs(esPath),
-      lastModified: new Date(post.date),
+      lastModified: new Date(post.updated ?? post.date),
       alternates: { languages: hreflangLanguages(enPath, esPath) },
     };
   });

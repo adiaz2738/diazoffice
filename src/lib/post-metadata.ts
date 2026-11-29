@@ -29,6 +29,7 @@ export function buildPostMetadata(
       url,
       ...(lang !== "en" && { locale: langMeta[lang].ogLocale }),
       publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
       images: [image],
     },
     twitter: {

@@ -11,6 +11,9 @@ import { TimelineBuyer } from "@/components/timeline-buyer";
 import { SellerTimeline } from "@/components/timeline-seller";
 import { Photo } from "@/components/photo";
 import { SeasideMapLoader } from "@/components/seaside-map-loader";
+import { AuthorBox, PostFaq, PostSignup, RelatedPosts } from "@/components/post-extras";
+import { getGuideByCategory, getPostPath } from "@/lib/guides";
+import { getRelatedPosts } from "@/lib/related-posts";
 
 const mdxComponents = { TimelineBuyer, SellerTimeline, Photo, SeasideMap: SeasideMapLoader };
 
@@ -42,22 +45,66 @@ export function PostArticle({
   const categoryLabel = getPostLabelFor(post, lang);
   const t = strings[lang].post;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
+  const abs = (path: string) => new URL(path, siteConfig.url).href;
+  const pageUrl = abs(getPostPath(post, lang));
+  const guide = getGuideByCategory(post.category);
+  const hub = guide
+    ? { name: strings[lang].guides[guide.category as "buyers-guide" | "sellers-guide"].title, path: lang === "es" ? guide.esBasePath : guide.basePath }
+    : { name: strings[lang].blog.navLabel, path: lang === "es" ? "/es/blog" : "/blog" };
+  const showUpdated = Boolean(post.updated && post.updated > post.date);
+  const related = getRelatedPosts(post, lang);
+  const sameAs = [...new Set([siteConfig.social.youtube, ...siteConfig.sameAs].filter(Boolean))];
+
+  const article = {
     "@type": "Article",
     headline: post.title,
     description: post.seoDescription || post.excerpt,
     datePublished: post.date,
+    dateModified: post.updated ?? post.date,
+    mainEntityOfPage: pageUrl,
     ...(lang !== "en" && { inLanguage: lang }),
-    ...(post.coverImage && { image: new URL(post.coverImage, siteConfig.url).href }),
+    image: abs(post.coverImage ?? siteConfig.ogImage),
     author: {
       "@type": "Person",
       name: siteConfig.name,
+      url: abs("/about"),
+      image: abs("/images/about/anthony-headshot.jpg"),
+      jobTitle: "REALTOR®",
+      knowsLanguage: ["English", "Spanish"],
+      worksFor: { "@type": "Organization", name: siteConfig.brokerage },
+      ...(sameAs.length > 0 && { sameAs }),
     },
     publisher: {
       "@type": "Organization",
       name: siteConfig.brokerage,
+      logo: { "@type": "ImageObject", url: abs("/diazoffice-logo.png") },
     },
+  };
+
+  const breadcrumbs = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { name: strings[lang].post.home, item: abs(lang === "es" ? "/es" : "/") },
+      { name: hub.name, item: abs(hub.path) },
+      { name: post.title, item: pageUrl },
+    ].map((crumb, i) => ({ "@type": "ListItem", position: i + 1, ...crumb })),
+  };
+
+  const faq =
+    post.faq && post.faq.length > 0
+      ? {
+          "@type": "FAQPage",
+          mainEntity: post.faq.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        }
+      : null;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [article, breadcrumbs, ...(faq ? [faq] : [])],
   };
 
   return (
@@ -80,6 +127,14 @@ export function PostArticle({
         <time dateTime={post.date}>
           {formatDate(post.date, lang)}
         </time>
+        {showUpdated && (
+          <>
+            <span aria-hidden>·</span>
+            <span>
+              {t.updated} <time dateTime={post.updated}>{formatDate(post.updated!, lang)}</time>
+            </span>
+          </>
+        )}
         <span aria-hidden>·</span>
         <span>{post.readingTime}</span>
       </div>
@@ -128,6 +183,8 @@ export function PostArticle({
         )
       )}
 
+      <PostFaq post={post} lang={lang} />
+
       {post.sources && post.sources.length > 0 && (
         <div className="mt-14 pt-8 border-t border-line">
           <p className="label-tag mb-3">{t.sources}</p>
@@ -138,6 +195,8 @@ export function PostArticle({
           </ul>
         </div>
       )}
+
+      <PostSignup post={post} lang={lang} />
 
       {chapterNav && (
         <div className="mt-14 pt-8 border-t border-line">
@@ -171,6 +230,9 @@ export function PostArticle({
           </Link>
         </div>
       )}
+
+      <AuthorBox lang={lang} />
+      <RelatedPosts posts={related} lang={lang} />
     </article>
   );
 }

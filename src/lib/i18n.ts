@@ -59,6 +59,17 @@ type Strings = {
     chapterOf: (n: number, total: number) => string;
     sources: string;
     backTo: (hubTitle: string) => string;
+    updated: string;
+    home: string;
+    faqHeading: string;
+    relatedHeading: string;
+    authorHeading: string;
+    authorRole: string;
+    authorBio: string;
+    authorLink: string;
+    signup: Record<"history" | "buying" | "selling" | "general", { heading: string; body: string }>;
+    signupTalk: string;
+    signupTalkLink: string;
   };
   timeline: { eyebrow: string; title: string; source: string; unconfirmed: string };
   categories: Record<BlogCategorySlug, string>;
@@ -172,6 +183,35 @@ export const strings: Record<Lang, Strings> = {
       chapterOf: (n, total) => `Chapter ${n} of ${total}`,
       sources: "Sources",
       backTo: (hubTitle) => `Back to the ${hubTitle}`,
+      updated: "Updated",
+      home: "Home",
+      faqHeading: "Common questions",
+      relatedHeading: "Related reading",
+      authorHeading: "About the author",
+      authorRole: "REALTOR®",
+      authorBio:
+        "I work with buyers and sellers across Monterey County, plus Santa Cruz and San Benito counties, in English and Spanish.",
+      authorLink: "More about me",
+      signup: {
+        history: {
+          heading: "Get the next town-history story",
+          body: "New posts on how Monterey County's towns came to be, plus local market updates, a couple of emails a month.",
+        },
+        buying: {
+          heading: "Buying here? Get the next guide chapter by email",
+          body: "Short emails on buying in Monterey County, one topic at a time, plus local market updates.",
+        },
+        selling: {
+          heading: "Thinking about selling? Get the next chapter by email",
+          body: "Short emails on selling in Monterey County: pricing, prep and what to expect, plus local market updates.",
+        },
+        general: {
+          heading: "Get new posts by email",
+          body: "Local market updates, new guide chapters and county history, a couple of emails a month.",
+        },
+      },
+      signupTalk: "Rather talk it through?",
+      signupTalkLink: "Send me a message.",
     },
     timeline: {
       eyebrow: "Timeline",
@@ -327,6 +367,35 @@ export const strings: Record<Lang, Strings> = {
       chapterOf: (n, total) => `Capítulo ${n} de ${total}`,
       sources: "Fuentes",
       backTo: (hubTitle) => `Volver a la ${hubTitle}`,
+      updated: "Actualizado",
+      home: "Inicio",
+      faqHeading: "Preguntas frecuentes",
+      relatedHeading: "Lecturas relacionadas",
+      authorHeading: "Sobre el autor",
+      authorRole: "REALTOR®",
+      authorBio:
+        "Trabajo con compradores y vendedores en todo el condado de Monterey, además de los condados de Santa Cruz y San Benito, en inglés y español.",
+      authorLink: "Comuníquese conmigo",
+      signup: {
+        history: {
+          heading: "Reciba la próxima historia del área",
+          body: "Nuevas publicaciones sobre cómo nacieron los pueblos del condado de Monterey, más noticias del mercado local, un par de correos al mes.",
+        },
+        buying: {
+          heading: "¿Va a comprar aquí? Reciba el próximo capítulo por correo",
+          body: "Correos cortos sobre cómo comprar en el condado de Monterey, un tema a la vez, más noticias del mercado local.",
+        },
+        selling: {
+          heading: "¿Piensa vender? Reciba el próximo capítulo por correo",
+          body: "Correos cortos sobre cómo vender en el condado de Monterey: precio, preparación y qué esperar, más noticias del mercado local.",
+        },
+        general: {
+          heading: "Reciba nuevas publicaciones por correo",
+          body: "Noticias del mercado local, nuevos capítulos de las guías e historia del condado, un par de correos al mes.",
+        },
+      },
+      signupTalk: "¿Prefiere hablar directamente?",
+      signupTalkLink: "Envíeme un mensaje.",
     },
     timeline: {
       eyebrow: "Cronología",
