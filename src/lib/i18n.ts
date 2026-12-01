@@ -61,6 +61,9 @@ type Strings = {
     backTo: (hubTitle: string) => string;
     updated: string;
     shortAnswer: string;
+    keyTakeaways: string;
+    toc: string;
+    callout: { catch: string; important: string; tip: string; status: string };
     home: string;
     faqHeading: string;
     relatedHeading: string;
@@ -186,6 +189,9 @@ export const strings: Record<Lang, Strings> = {
       backTo: (hubTitle) => `Back to the ${hubTitle}`,
       updated: "Updated",
       shortAnswer: "Short answer",
+      keyTakeaways: "Key takeaways",
+      toc: "In this post",
+      callout: { catch: "The catch", important: "Important", tip: "Tip", status: "Program status" },
       home: "Home",
       faqHeading: "Common questions",
       relatedHeading: "Related reading",
@@ -371,6 +377,9 @@ export const strings: Record<Lang, Strings> = {
       backTo: (hubTitle) => `Volver a la ${hubTitle}`,
       updated: "Actualizado",
       shortAnswer: "En resumen",
+      keyTakeaways: "Puntos clave",
+      toc: "En este artículo",
+      callout: { catch: "El detalle", important: "Importante", tip: "Consejo", status: "Estado del programa" },
       home: "Inicio",
       faqHeading: "Preguntas frecuentes",
       relatedHeading: "Lecturas relacionadas",

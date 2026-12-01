@@ -1,3 +1,4 @@
+import type { ComponentProps } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -14,14 +15,16 @@ import { SeasideMapLoader } from "@/components/seaside-map-loader";
 import { AuthorBox, PostFaq, PostSignup, RelatedPosts } from "@/components/post-extras";
 import { getGuideByCategory, getPostPath } from "@/lib/guides";
 import { getRelatedPosts } from "@/lib/related-posts";
+import { Callout, KeyTakeaways, PostH2, PostToc, getPostHeadings } from "@/components/post-structure";
 
-const mdxComponents = { TimelineBuyer, SellerTimeline, Photo, SeasideMap: SeasideMapLoader };
+const mdxComponents = { TimelineBuyer, SellerTimeline, Photo, SeasideMap: SeasideMapLoader, Callout, h2: PostH2 };
 
 // On Spanish pages the bilingual timelines render in Spanish, whatever props the MDX passes.
 const mdxComponentsEs = {
   ...mdxComponents,
   TimelineBuyer: () => <TimelineBuyer lang="es" />,
   SellerTimeline: () => <SellerTimeline lang="es" />,
+  Callout: (props: ComponentProps<typeof Callout>) => <Callout {...props} lang="es" />,
 };
 
 export type ChapterNav = {
@@ -151,6 +154,9 @@ export function PostArticle({
           <p className="text-lg leading-relaxed">{post.shortAnswer}</p>
         </div>
       )}
+
+      <KeyTakeaways items={post.keyTakeaways} lang={lang} />
+      <PostToc headings={getPostHeadings(post.content)} lang={lang} />
 
       {post.timeline && post.timeline.length > 0 && post.timelinePlacement === "top" && (
         post.timelineStyle === "horizontal" ? (
