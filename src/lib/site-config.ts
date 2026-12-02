@@ -9,7 +9,7 @@ export const siteConfig = {
   brokerage:"Monterey Peninsula Home Team at KW Coastal Estates",
   dre: "DRE# 02121333",
   phone: "(831) 383-3112",
-  email: "anthony.diaz@mphtre.com",
+  email: "anthony.diaz@kw.com",
   // Profile URLs for the RealEstateAgent JSON-LD "sameAs". Paste in your own: Google Business
   // Profile, Zillow, Realtor.com, Keller Williams agent page, YouTube, LinkedIn, Facebook,
   // Instagram. Left empty on purpose, sameAs is omitted from the schema until this has entries.
