@@ -10,6 +10,12 @@ export type VideoEntry = {
 // it's just data — Vercel redeploys on push.
 export const videos: VideoEntry[] = [
   {
+    youtubeId: "EM9gLYdrhzw",
+    title: "Should You Wait for Mortgage Rates to Drop? Buy Now vs. Wait (The Real Math)",
+    description: "What waiting for lower rates can cost you, with an $850,000 example of buying now versus waiting two years.",
+    category: "market",
+  },
+  {
     youtubeId: "REPLACE_WITH_VIDEO_ID", // grab this from the watch?v= param on your channel
     title: "The Origins of Carmel-by-the-Sea's Fairy-Tale Cottages",
     description:

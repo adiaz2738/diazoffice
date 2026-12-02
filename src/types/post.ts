@@ -29,6 +29,7 @@ export type PostFrontmatter = {
   shortAnswer?: string; // 2-3 sentence direct answer shown under the title (the passage search engines and AI tools quote)
   keyTakeaways?: string[]; // 3-7 one-line bullets under the short answer; "Label: text" bolds the label
   faq?: { q: string; a: string }[]; // optional Q&A shown near the end of the post and marked up as FAQPage schema
+  video?: { youtubeId: string; title: string; description: string; uploadDate: string }; // YouTube video embedded in the post with <PostVideo />; adds VideoObject schema
   translationOf?: string; // Spanish posts only (src/content/es/posts): slug of the English post this translates
 };
 

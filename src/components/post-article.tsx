@@ -15,6 +15,7 @@ import { SeasideMapLoader } from "@/components/seaside-map-loader";
 import { AuthorBox, PostFaq, PostSignup, RelatedPosts } from "@/components/post-extras";
 import { getGuideByCategory, getPostPath } from "@/lib/guides";
 import { getRelatedPosts } from "@/lib/related-posts";
+import { PostVideo } from "@/components/post-video";
 import { Callout, KeyTakeaways, PostH2, PostToc, getPostHeadings } from "@/components/post-structure";
 
 const mdxComponents = { TimelineBuyer, SellerTimeline, Photo, SeasideMap: SeasideMapLoader, Callout, h2: PostH2 };
@@ -105,10 +106,28 @@ export function PostArticle({
         }
       : null;
 
+  const video = post.video
+    ? {
+        "@type": "VideoObject",
+        name: post.video.title,
+        description: post.video.description,
+        thumbnailUrl: `https://i.ytimg.com/vi/${post.video.youtubeId}/hqdefault.jpg`,
+        uploadDate: post.video.uploadDate,
+        embedUrl: `https://www.youtube.com/embed/${post.video.youtubeId}`,
+        contentUrl: `https://www.youtube.com/watch?v=${post.video.youtubeId}`,
+        ...(lang !== "en" && { inLanguage: "en" }),
+      }
+    : null;
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@graph": [article, breadcrumbs, ...(faq ? [faq] : [])],
+    "@graph": [article, breadcrumbs, ...(faq ? [faq] : []), ...(video ? [video] : [])],
   };
+
+  // <PostVideo /> in the MDX renders the post's frontmatter video; a caption can be passed inline.
+  const VideoForPost = ({ caption }: { caption?: string }) =>
+    post.video ? <PostVideo youtubeId={post.video.youtubeId} title={post.video.title} caption={caption} /> : null;
+  const components = { ...(lang === "es" ? mdxComponentsEs : mdxComponents), PostVideo: VideoForPost };
 
   return (
     <article className="mx-auto max-w-3xl px-5 sm:px-8 py-16 sm:py-20">
@@ -183,7 +202,7 @@ export function PostArticle({
       >
         <MDXRemote
           source={post.content}
-          components={lang === "es" ? mdxComponentsEs : mdxComponents}
+          components={components}
           options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
         />
       </div>
