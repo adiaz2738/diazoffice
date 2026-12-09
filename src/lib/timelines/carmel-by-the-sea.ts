@@ -1,8 +1,8 @@
 import type { HistoryTimelineData, TimelineSource } from "@/lib/history-timeline";
 
-// Source of truth for these events: the "Carmel master timeline" Project doc (claude/carmel-master-timeline.md)
-// and the Seavey chapter notes. Page numbers marked pageInferred were read off the facing page; check
-// them against the book, then remove the flag so the page shows on the site.
+// This file is now the source of truth for Carmel's timeline. It started from the "Carmel master timeline"
+// Project doc and the Seavey chapter notes. Page numbers marked pageInferred were read off the facing page;
+// check them against the book, then remove the flag so the page shows on the site.
 
 const seavey = (page: string, pageInferred = false): TimelineSource => ({
   label: "Kent Seavey, Carmel: A History in Architecture (Arcadia, 2007)",
