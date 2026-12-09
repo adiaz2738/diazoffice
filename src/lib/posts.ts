@@ -71,9 +71,14 @@ export function getAllSlugs(lang: Lang = "en"): string[] {
   return readAllSlugs(lang);
 }
 
-/** The post whose frontmatter `neighborhood` matches, respecting the usual dev/production draft rules. */
+/**
+ * The town's overview post for a neighborhood card, respecting the usual dev/production draft rules.
+ * Several posts can share a `neighborhood` (deep dives link to their town too), so the overview,
+ * named `<neighborhood>-history` by convention, wins; otherwise the newest matching post.
+ */
 export function getPostByNeighborhood(neighborhoodSlug: string): Post | null {
-  return getAllPosts().find((p) => p.neighborhood === neighborhoodSlug) ?? null;
+  const matches = getAllPosts().filter((p) => p.neighborhood === neighborhoodSlug);
+  return matches.find((p) => p.slug === `${neighborhoodSlug}-history`) ?? matches[0] ?? null;
 }
 
 /** A guide's chapters, sorted by chapter number, drafts already excluded outside dev. */
