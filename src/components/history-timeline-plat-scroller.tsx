@@ -68,7 +68,10 @@ export function PlatScroller({
     const root = scroller.current;
     const li = root?.querySelector<HTMLElement>(`[data-event="${CSS.escape(id)}"]`);
     if (scrollTo && root && li) {
-      root.scrollTo({ left: li.offsetLeft - root.clientWidth / 3, behavior: "smooth" });
+      // offsetLeft is relative to the era section, so measure against the scroller itself
+      const card = (li.querySelector("article") ?? li).getBoundingClientRect();
+      const left = card.left - root.getBoundingClientRect().left + root.scrollLeft;
+      root.scrollTo({ left: left + card.width / 2 - root.clientWidth / 2, behavior: "smooth" });
     }
   }, []);
 

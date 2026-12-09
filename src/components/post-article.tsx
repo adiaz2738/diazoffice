@@ -16,9 +16,7 @@ import { AuthorBox, PostFaq, PostSignup, RelatedPosts } from "@/components/post-
 import { getGuideByCategory, getPostPath } from "@/lib/guides";
 import { getRelatedPosts } from "@/lib/related-posts";
 import { PostVideo } from "@/components/post-video";
-import { HistoryTimelinePlat } from "@/components/history-timeline-plat";
 import { HistoryTimelinePostcards } from "@/components/history-timeline-postcards";
-import { HistoryTimelineStyleSwitch } from "@/components/history-timeline-style-switch";
 import { Callout, KeyTakeaways, PostH2, PostToc, getPostHeadings } from "@/components/post-structure";
 
 const mdxComponents = { TimelineBuyer, SellerTimeline, Photo, SeasideMap: SeasideMapLoader, Callout, h2: PostH2 };
@@ -131,16 +129,7 @@ export function PostArticle({
   const VideoForPost = ({ caption }: { caption?: string }) =>
     post.video ? <PostVideo youtubeId={post.video.youtubeId} title={post.video.title} caption={caption} /> : null;
   // <HistoryTimeline town="..." /> in the MDX renders that town's master timeline; its schema links point at this page.
-  // On Vercel previews (and in dev) a switch shows both timeline designs side by side for comparison.
-  const TimelineForPost = ({ town }: { town: string }) =>
-    process.env.VERCEL_ENV === "production" ? (
-      <HistoryTimelinePlat town={town} pageUrl={pageUrl} />
-    ) : (
-      <HistoryTimelineStyleSwitch
-        plat={<HistoryTimelinePlat town={town} pageUrl={pageUrl} />}
-        postcards={<HistoryTimelinePostcards town={town} idPrefix="pc-" />}
-      />
-    );
+  const TimelineForPost = ({ town }: { town: string }) => <HistoryTimelinePostcards town={town} pageUrl={pageUrl} />;
   const components = {
     ...(lang === "es" ? mdxComponentsEs : mdxComponents),
     PostVideo: VideoForPost,

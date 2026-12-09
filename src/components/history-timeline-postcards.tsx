@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { timelineTags, timelineTagLabels } from "@/lib/history-timeline";
 import { historyTimelines } from "@/lib/timelines";
+import { siteConfig } from "@/lib/site-config";
 import { mergeSources, resolveLink } from "@/components/history-timeline";
 import { HistoryTimelineFilter } from "@/components/history-timeline-filter";
 import { PlatScroller, type PlatPanelEvent } from "@/components/history-timeline-plat-scroller";
 
 // "Postcard rail" timeline: each event is the back of an old Carmel postcard, with a stamp for the
 // era and a postmark for the year, scattered along a table like a pile of cards. Shares the
-// scroller and "notes" panel with the plat version.
+// scroller and "notes" panel (history-timeline-plat-scroller.tsx), which came from the earlier
+// "surveyor's plat" design.
 
 const tilts = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2", "rotate-0", "-rotate-[1.5deg]", "rotate-[1.5deg]"];
 const lifts = ["translate-y-3", "-translate-y-2", "translate-y-6", "translate-y-0", "-translate-y-4", "translate-y-4"];
@@ -45,7 +47,15 @@ function Postmark({ date, red }: { date: string; red: boolean }) {
   );
 }
 
-export function HistoryTimelinePostcards({ town, idPrefix = "" }: { town: string; idPrefix?: string }) {
+export function HistoryTimelinePostcards({
+  town,
+  pageUrl,
+  idPrefix = "",
+}: {
+  town: string;
+  pageUrl?: string;
+  idPrefix?: string;
+}) {
   const data = historyTimelines[town];
   if (!data) return null;
 
@@ -75,6 +85,21 @@ export function HistoryTimelinePostcards({ town, idPrefix = "" }: { town: string
   }));
 
   const containerId = `${idPrefix}timeline-${data.town}`;
+  const base = pageUrl ?? siteConfig.url;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${data.townName} history timeline`,
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
+    numberOfItems: events.length,
+    itemListElement: events.map((e, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: `${e.date}: ${e.headline}`,
+      description: e.summary,
+      url: `${base}#${idPrefix}${e.id}`,
+    })),
+  };
   let n = 0;
   const first = events[0]?.year;
   const last = events[events.length - 1]?.year;
@@ -85,6 +110,7 @@ export function HistoryTimelinePostcards({ town, idPrefix = "" }: { town: string
       aria-label={`${data.townName} history timeline`}
       className="not-prose relative left-1/2 my-10 w-screen -translate-x-1/2"
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex items-end justify-between gap-4 border-b-2 border-ink pb-2">
           <div>
@@ -116,7 +142,7 @@ export function HistoryTimelinePostcards({ town, idPrefix = "" }: { town: string
       </div>
 
       <PlatScroller containerId={containerId} events={panelEvents} notesLabel="On the back" itemWord="card">
-        <div className="relative w-max min-w-full bg-paper-dim px-[6vw] py-10 sm:px-10 sm:py-12">
+        <div className="relative w-max min-w-full bg-paper-dim px-5 py-10 sm:px-10 sm:py-12">
           <div className="relative flex items-center">
             {eras.map((era) => (
               <section key={era.id} data-era={era.id} aria-labelledby={`${idPrefix}era-${era.id}`} className="relative flex shrink-0 items-center">
@@ -150,7 +176,7 @@ export function HistoryTimelinePostcards({ town, idPrefix = "" }: { town: string
                         <article
                           tabIndex={0}
                           aria-label={`${e.date}: ${e.headline}`}
-                          className={`relative grid h-56 w-[82vw] cursor-pointer grid-cols-[1fr_auto] border border-line bg-paper p-3 text-left outline outline-1 -outline-offset-[7px] outline-line transition-transform duration-200 sm:w-[360px] ${tilts[k % tilts.length]} ${lifts[k % lifts.length]} hover:rotate-0 hover:-translate-y-2 group-data-[selected=true]/card:rotate-0 group-data-[selected=true]/card:-translate-y-3 group-data-[selected=true]/card:border-kw-red group-data-[selected=true]/card:outline-kw-red`}
+                          className={`relative grid h-56 w-[360px] cursor-pointer grid-cols-[1fr_auto] border border-line bg-paper p-3 text-left outline outline-1 -outline-offset-[7px] outline-line transition-transform duration-200 sm:w-[360px] ${tilts[k % tilts.length]} ${lifts[k % lifts.length]} hover:rotate-0 hover:-translate-y-2 group-data-[selected=true]/card:rotate-0 group-data-[selected=true]/card:-translate-y-3 group-data-[selected=true]/card:border-kw-red group-data-[selected=true]/card:outline-kw-red`}
                         >
                           {/* message side */}
                           <div className="flex min-w-0 flex-col pr-3 pl-1 pt-1">
@@ -197,7 +223,7 @@ export function HistoryTimelinePostcards({ town, idPrefix = "" }: { town: string
                 </ol>
               </section>
             ))}
-            <div className="w-[10vw] shrink-0 sm:w-[200px]" aria-hidden />
+            <div className="w-[200px] shrink-0" aria-hidden />
           </div>
         </div>
       </PlatScroller>
