@@ -46,10 +46,14 @@ export function PlatScroller({
   containerId,
   events,
   children,
+  notesLabel = "Survey notes",
+  itemWord = "lot",
 }: {
   containerId: string;
   events: PlatPanelEvent[];
   children: ReactNode;
+  notesLabel?: string;
+  itemWord?: string;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const drag = useRef({ down: false, moved: false, x: 0, left: 0 });
@@ -214,7 +218,7 @@ export function PlatScroller({
             className="mt-4 grid gap-x-8 gap-y-3 border border-ink bg-paper p-4 sm:grid-cols-[9rem_1fr] sm:p-5"
           >
             <div>
-              <p className="label-tag">Survey notes</p>
+              <p className="label-tag">{notesLabel}</p>
               <p className="mt-1 text-3xl font-bold leading-none tracking-tight tabular-nums">{selected.date}</p>
               <p className="mt-1 text-xs text-muted">{selected.era}</p>
             </div>
@@ -248,13 +252,13 @@ export function PlatScroller({
           </div>
           <div className="mt-2 flex justify-between text-xs">
             <button type="button" onClick={() => step(-1)} className="text-muted hover:text-kw-red">
-              ← Previous lot
+              ← Previous {itemWord}
             </button>
             <a href={`#${selected.id}`} className="no-underline! text-muted hover:text-kw-red">
-              Link to this lot
+              Link to this {itemWord}
             </a>
             <button type="button" onClick={() => step(1)} className="text-muted hover:text-kw-red">
-              Next lot →
+              Next {itemWord} →
             </button>
           </div>
         </div>
