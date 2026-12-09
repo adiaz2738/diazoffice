@@ -9,7 +9,7 @@ export type Neighborhood = {
 // Neighborhood plus the slug of its matching history post (if any), resolved
 // server-side with getPostByNeighborhood so client map components don't need
 // filesystem access.
-export type NeighborhoodWithHistory = Neighborhood & { historySlug?: string };
+export type NeighborhoodWithHistory = Neighborhood & { historySlug?: string; hasTownPage?: boolean };
 
 // Starter set covering Monterey County. Add more as you write the history posts
 // that back them — keep blurb short, the depth lives in the linked post.

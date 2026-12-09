@@ -3,6 +3,7 @@ import Link from "next/link";
 import { neighborhoods } from "@/lib/neighborhoods-data";
 import { NeighborhoodMapLoader } from "@/components/neighborhood-map-loader";
 import { getPostByNeighborhood } from "@/lib/posts";
+import { getTownBySlug } from "@/lib/towns";
 
 export const metadata: Metadata = {
   title: "Neighborhoods",
@@ -15,6 +16,7 @@ export default function NeighborhoodsPage() {
   const neighborhoodsWithHistory = cards.map(({ post, ...n }) => ({
     ...n,
     historySlug: post?.slug,
+    hasTownPage: Boolean(getTownBySlug(n.slug)),
   }));
 
   return (
@@ -38,8 +40,24 @@ export default function NeighborhoodsPage() {
         {cards.map(({ post, ...n }) => {
           return (
             <div key={n.slug} className="border border-line p-6">
-              <h2 className="text-lg font-semibold tracking-tight mb-2">{n.name}</h2>
+              <h2 className="text-lg font-semibold tracking-tight mb-2">
+                {getTownBySlug(n.slug) ? (
+                  <Link href={`/neighborhoods/${n.slug}`} className="hover:text-kw-red">
+                    {n.name}
+                  </Link>
+                ) : (
+                  n.name
+                )}
+              </h2>
               <p className="text-muted text-sm leading-relaxed mb-4">{n.blurb}</p>
+              {getTownBySlug(n.slug) && (
+                <Link
+                  href={`/neighborhoods/${n.slug}`}
+                  className="block text-sm font-medium hover:text-kw-red mb-2"
+                >
+                  Homes, prices and local facts →
+                </Link>
+              )}
               {post ? (
                 <div className="flex items-center gap-2">
                   <Link
