@@ -14,7 +14,7 @@ import { HistoryTimelineFilter } from "@/components/history-timeline-filter";
 
 // Same label, several pages -> one line: "Kent Seavey, ... (Arcadia, 2007), pp. 70-71, 86".
 // Inferred page numbers stay off the page until they're checked against the book.
-function mergeSources(sources: TimelineSource[]) {
+export function mergeSources(sources: TimelineSource[]) {
   const merged = new Map<string, { source: TimelineSource; pages: string[] }>();
   for (const s of sources) {
     const entry = merged.get(s.label) ?? { source: s, pages: [] };
@@ -24,7 +24,7 @@ function mergeSources(sources: TimelineSource[]) {
   return [...merged.values()];
 }
 
-function SourceText({ source, pages }: { source: TimelineSource; pages: string[] }) {
+export function SourceText({ source, pages }: { source: TimelineSource; pages: string[] }) {
   const label =
     source.italic && source.label.includes(source.italic) ? (
       <>
@@ -52,7 +52,7 @@ function SourceText({ source, pages }: { source: TimelineSource; pages: string[]
   );
 }
 
-function resolveLink(event: HistoryTimelineEvent) {
+export function resolveLink(event: HistoryTimelineEvent) {
   if (!event.link) return null;
   const post = getPostBySlug(event.link); // null for drafts outside dev
   if (!post) return null;

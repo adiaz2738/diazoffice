@@ -65,6 +65,15 @@ body {
   }
 }
 
+/* Grid paper behind the "surveyor's plat" history timeline (history-timeline-plat.tsx) */
+.plat-grid {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-line) 60%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-line) 60%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
 /* Leaflet map container needs an explicit height or it renders collapsed */
 .leaflet-container {
   width: 100%;

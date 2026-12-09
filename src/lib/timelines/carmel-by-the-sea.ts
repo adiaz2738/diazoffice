@@ -166,6 +166,26 @@ export const carmelTimeline: HistoryTimelineData = {
       notes: "Seavey has Hunter selling out in 1898; a 1967 Noticias article says 1903. Summary leaves the exit date out.",
     },
     {
+      id: "1892-carmel-by-the-sea-name",
+      date: "1892",
+      year: 1892,
+      era: "carmel-city",
+      headline: "Abbie Jane Hunter starts calling it \"Carmel-by-the-Sea\"",
+      summary:
+        "Hunter, a San Francisco realtor, is credited with coining the name. Her company's 1892 postcards advertised \"Carmel-by-the-Sea\" as a summer resort for homes and camping, and dropped the Catholic resort pitch.",
+      tags: ["name", "real-estate", "people"],
+      sources: [
+        {
+          label: "Monterey County LocalWiki, Abigail J. Hunter",
+          url: "https://localwiki.org/montereycounty/Abbie_Jane_Hunter",
+        },
+        { label: "Carmel Pine Cone, \"The early days of developing the town and the mysterious Abbie Jane Hunter,\" July 12, 2019, p. 26" },
+      ],
+      status: "web",
+      notes:
+        "Not in Seavey. LocalWiki credits Hunter with the name and quotes a July 1892 postcard; its footnote for the postcard is a 2004 Harrison Memorial Library lecture recording. Confirm against the 2019 Pine Cone article (carmelpinecone.com/190712PC.pdf) or Anthony's video before calling it settled.",
+    },
+    {
       id: "1898-hotel-carmel-first-brick-house",
       date: "1898",
       year: 1898,

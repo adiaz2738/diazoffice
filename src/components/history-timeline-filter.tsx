@@ -36,6 +36,11 @@ export function HistoryTimelineFilter({
     root.querySelectorAll<HTMLElement>("[data-era]").forEach((era) => {
       era.hidden = !era.querySelector("[data-tags]:not([hidden])");
     });
+    // Sideways (plat) timelines alternate cards above and below the street; redo it for what's visible.
+    let side = 0;
+    root.querySelectorAll<HTMLElement>("[data-side]").forEach((item) => {
+      if (!item.hidden) item.dataset.side = side++ % 2 === 0 ? "top" : "bottom";
+    });
     setShown(count);
   }, [active, containerId]);
 
@@ -50,7 +55,7 @@ export function HistoryTimelineFilter({
         aria-pressed={pressed}
         onClick={() => setActive(id)}
         className={cn(
-          "border px-3 py-1.5 text-xs font-medium transition-colors",
+          "shrink-0 whitespace-nowrap border px-3 py-1.5 text-xs font-medium transition-colors",
           pressed
             ? "border-ink bg-ink text-paper"
             : "border-line text-ink hover:border-ink"
@@ -69,7 +74,7 @@ export function HistoryTimelineFilter({
       <div
         role="group"
         aria-labelledby={`${containerId}-filter-label`}
-        className="flex flex-wrap gap-2"
+        className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
       >
         {button(null, "All", total)}
         {tags.map((t) => button(t.id, t.label, t.count))}

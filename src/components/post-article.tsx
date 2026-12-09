@@ -16,7 +16,7 @@ import { AuthorBox, PostFaq, PostSignup, RelatedPosts } from "@/components/post-
 import { getGuideByCategory, getPostPath } from "@/lib/guides";
 import { getRelatedPosts } from "@/lib/related-posts";
 import { PostVideo } from "@/components/post-video";
-import { HistoryTimeline } from "@/components/history-timeline";
+import { HistoryTimelinePlat } from "@/components/history-timeline-plat";
 import { Callout, KeyTakeaways, PostH2, PostToc, getPostHeadings } from "@/components/post-structure";
 
 const mdxComponents = { TimelineBuyer, SellerTimeline, Photo, SeasideMap: SeasideMapLoader, Callout, h2: PostH2 };
@@ -129,7 +129,7 @@ export function PostArticle({
   const VideoForPost = ({ caption }: { caption?: string }) =>
     post.video ? <PostVideo youtubeId={post.video.youtubeId} title={post.video.title} caption={caption} /> : null;
   // <HistoryTimeline town="..." /> in the MDX renders that town's master timeline; its schema links point at this page.
-  const TimelineForPost = ({ town }: { town: string }) => <HistoryTimeline town={town} pageUrl={pageUrl} />;
+  const TimelineForPost = ({ town }: { town: string }) => <HistoryTimelinePlat town={town} pageUrl={pageUrl} />;
   const components = {
     ...(lang === "es" ? mdxComponentsEs : mdxComponents),
     PostVideo: VideoForPost,
