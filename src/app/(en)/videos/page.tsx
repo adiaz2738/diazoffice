@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { videos } from "@/lib/videos-data";
 import { YoutubeEmbed } from "@/components/youtube-embed";
 import { siteConfig } from "@/lib/site-config";
+import { staticPageAlternates } from "@/lib/alternates";
 
 export const metadata: Metadata = {
   title: "Videos",
   description: "History and real estate videos from Monterey County.",
-  alternates: { canonical: `${siteConfig.url}/videos` },
+  alternates: staticPageAlternates("en", "/videos"),
 };
 
 export default function VideosPage() {

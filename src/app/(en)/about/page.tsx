@@ -3,11 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
+import { staticPageAlternates } from "@/lib/alternates";
 
 export const metadata: Metadata = {
   title: "About",
   description: `About ${siteConfig.name}, a REALTOR® serving Monterey County.`,
-  alternates: { canonical: `${siteConfig.url}/about` },
+  alternates: staticPageAlternates("en", "/about"),
 };
 
 export default function AboutPage() {

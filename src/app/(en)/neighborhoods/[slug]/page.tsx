@@ -11,6 +11,7 @@ import { getPostByNeighborhood, getPostBySlug } from "@/lib/posts";
 import { getPostPath } from "@/lib/guides";
 import { getPostLabelFor, formatDate } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site-config";
+import { townAlternates } from "@/lib/alternates";
 import { TownMarketSnapshot } from "@/components/town-market-snapshot";
 import { Callout, PostH2 } from "@/components/post-structure";
 import { AuthorBox } from "@/components/post-extras";
@@ -34,7 +35,7 @@ export async function generateMetadata({
   return {
     title: town.title,
     description: town.seoDescription,
-    alternates: { canonical: url },
+    alternates: townAlternates("en", town.slug),
     openGraph: {
       title: town.title,
       description: town.seoDescription,

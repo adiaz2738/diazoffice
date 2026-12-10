@@ -10,7 +10,7 @@ const NeighborhoodMap = dynamic(
     ssr: false,
     loading: () => (
       <div className="h-full w-full flex items-center justify-center bg-paper-dim">
-        <p className="label-tag">Loading map…</p>
+        <p className="label-tag">Loading map… / Cargando mapa…</p>
       </div>
     ),
   }
@@ -18,8 +18,10 @@ const NeighborhoodMap = dynamic(
 
 export function NeighborhoodMapLoader({
   neighborhoods,
+  lang = "en",
 }: {
   neighborhoods: NeighborhoodWithHistory[];
+  lang?: "en" | "es";
 }) {
-  return <NeighborhoodMap neighborhoods={neighborhoods} />;
+  return <NeighborhoodMap neighborhoods={neighborhoods} lang={lang} />;
 }

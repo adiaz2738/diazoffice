@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts, getEnglishTranslation } from "@/lib/posts";
 import { getPostPath } from "@/lib/guides";
-import { getStaticPagePairs, hreflangLanguages } from "@/lib/alternates";
+import { getStaticPagePairs, getTownPathPairs, hreflangLanguages } from "@/lib/alternates";
 import { siteConfig } from "@/lib/site-config";
 import { getAllTowns } from "@/lib/towns";
 
@@ -55,10 +55,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
       : entry;
   });
 
-  const townRoutes = getAllTowns().map((t) => ({
-    url: abs(`/neighborhoods/${t.slug}`),
-    lastModified: new Date(t.updated ?? t.date),
-  }));
+  // Town pages: English always, Spanish once its translation is published; pairs link both ways.
+  const townPairs = new Map(getTownPathPairs().map((p) => [p.en, p.es]));
+  const townRoutes = getAllTowns().map((t) => {
+    const enPath = `/neighborhoods/${t.slug}`;
+    const esPath = townPairs.get(enPath);
+    return {
+      url: abs(enPath),
+      lastModified: new Date(t.updated ?? t.date),
+      ...(esPath && { alternates: { languages: hreflangLanguages(enPath, esPath) } }),
+    };
+  });
+  const spanishTownRoutes = getAllTowns("es").map((t) => {
+    const esPath = `/es/vecindarios/${t.slug}`;
+    const enPath = `/neighborhoods/${t.slug}`;
+    return {
+      url: abs(esPath),
+      lastModified: new Date(t.updated ?? t.date),
+      ...(townPairs.has(enPath) && { alternates: { languages: hreflangLanguages(enPath, esPath) } }),
+    };
+  });
 
-  return [...pairedStatic, ...staticRoutes, ...townRoutes, ...postRoutesWithAlternates, ...spanishRoutes];
+  return [
+    ...pairedStatic,
+    ...staticRoutes,
+    ...townRoutes,
+    ...spanishTownRoutes,
+    ...postRoutesWithAlternates,
+    ...spanishRoutes,
+  ];
 }

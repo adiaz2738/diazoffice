@@ -3,11 +3,17 @@ import { getAllPosts, getEnglishTranslation, getSpanishTranslation } from "@/lib
 import { getPostPath, guides, isGuideCategory } from "@/lib/guides";
 import { siteConfig } from "@/lib/site-config";
 import { strings, type Lang } from "@/lib/i18n";
+import { getAllTowns, getTownBySlug } from "@/lib/towns";
 
 /** English path <-> Spanish path for pages that always exist in both languages. */
 const corePagePairs: { en: string; es: string }[] = [
   { en: "", es: "/es" },
   { en: "/contact", es: "/es/contacto" },
+  { en: "/neighborhoods", es: "/es/vecindarios" },
+  { en: "/videos", es: "/es/videos" },
+  { en: "/about", es: "/es/sobre-mi" },
+  { en: "/faq", es: "/es/preguntas-frecuentes" },
+  { en: "/listings", es: "/es/propiedades" },
   ...guides.map((g) => ({ en: g.basePath, es: g.esBasePath })),
 ];
 
@@ -36,6 +42,21 @@ export function getPostPathPairs(): { en: string; es: string }[] {
     if (enPost) pairs.push({ en: getPostPath(enPost), es: getPostPath(esPost, "es") });
   }
   return pairs;
+}
+
+/** /neighborhoods/<slug> <-> /es/vecindarios/<slug> for every town visible in both languages. */
+export function getTownPathPairs(): { en: string; es: string }[] {
+  return getAllTowns("es")
+    .filter((t) => getTownBySlug(t.slug, "en"))
+    .map((t) => ({ en: `/neighborhoods/${t.slug}`, es: `/es/vecindarios/${t.slug}` }));
+}
+
+/** Alternates for a town page: hreflang both ways when the other language is visible. */
+export function townAlternates(lang: Lang, slug: string): NonNullable<Metadata["alternates"]> {
+  const enPath = `/neighborhoods/${slug}`;
+  const esPath = `/es/vecindarios/${slug}`;
+  if (getTownBySlug(slug, "en") && getTownBySlug(slug, "es")) return pairAlternates(lang, enPath, esPath);
+  return { canonical: `${siteConfig.url}${lang === "es" ? esPath : enPath}` };
 }
 
 /** hreflang map (en, es, x-default = English) for a page that has a translation. */
@@ -74,7 +95,7 @@ export function englishPostLanguages(enSlug: string, enPath: string) {
  */
 export function getLanguageSwitchMap(from: Lang): Record<string, string> {
   const map: Record<string, string> = {};
-  for (const pair of [...getStaticPagePairs(), ...getPostPathPairs()]) {
+  for (const pair of [...getStaticPagePairs(), ...getPostPathPairs(), ...getTownPathPairs()]) {
     if (from === "en") map[pair.en || "/"] = pair.es;
     else map[pair.es] = pair.en || "/";
   }

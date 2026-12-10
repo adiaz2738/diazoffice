@@ -23,7 +23,15 @@ const markerIcon = L.divIcon({
   popupAnchor: [0, -10],
 });
 
-export function NeighborhoodMap({ neighborhoods }: { neighborhoods: NeighborhoodWithHistory[] }) {
+export function NeighborhoodMap({
+  neighborhoods,
+  lang = "en",
+}: {
+  neighborhoods: NeighborhoodWithHistory[];
+  lang?: "en" | "es";
+}) {
+  const homesLabel = lang === "es" ? "Casas y precios →" : "Homes and prices →";
+  const historyLabel = lang === "es" ? "Leer la historia →" : "Read the history →";
   // Rough centroid over Monterey County / the coast.
   const center: [number, number] = [36.68, -121.85];
 
@@ -44,13 +52,13 @@ export function NeighborhoodMap({ neighborhoods }: { neighborhoods: Neighborhood
           <Popup>
             <p className="font-semibold mb-1">{n.name}</p>
             <p className="text-sm mb-2">{n.blurb}</p>
-            {n.hasTownPage && (
+            {(n.townHref || n.hasTownPage) && (
               <p className="mb-1">
-                <Link href={`/neighborhoods/${n.slug}`}>Homes and prices →</Link>
+                <Link href={n.townHref ?? `/neighborhoods/${n.slug}`}>{homesLabel}</Link>
               </p>
             )}
-            {n.historySlug && (
-              <Link href={`/blog/${n.historySlug}`}>Read the history →</Link>
+            {(n.historyHref || n.historySlug) && (
+              <Link href={n.historyHref ?? `/blog/${n.historySlug}`}>{historyLabel}</Link>
             )}
           </Popup>
         </Marker>

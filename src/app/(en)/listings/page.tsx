@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/lib/site-config";
+import { staticPageAlternates } from "@/lib/alternates";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Listings",
   description: "Active listings, coming soon.",
-  alternates: { canonical: `${siteConfig.url}/listings` },
+  alternates: staticPageAlternates("en", "/listings"),
 };
 
 export default function ListingsPage() {

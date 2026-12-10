@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/lib/site-config";
+import { staticPageAlternates } from "@/lib/alternates";
 import Link from "next/link";
 import { neighborhoods } from "@/lib/neighborhoods-data";
 import { NeighborhoodMapLoader } from "@/components/neighborhood-map-loader";
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Neighborhoods",
   description:
     "Monterey County towns on a map: what homes sell for from MLS data, local rules to know, and the history behind each town.",
-  alternates: { canonical: `${siteConfig.url}/neighborhoods` },
+  alternates: staticPageAlternates("en", "/neighborhoods"),
 };
 
 export default function NeighborhoodsPage() {

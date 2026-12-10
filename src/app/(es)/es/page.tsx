@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getAllPosts } from "@/lib/posts";
-import { guides } from "@/lib/guides";
+import { isGuideCategory } from "@/lib/guides";
 import { buildSpanishPageMetadata } from "@/lib/es-pages";
 import { strings } from "@/lib/i18n";
 import { PostEntry } from "@/components/post-entry";
@@ -17,7 +17,9 @@ export const metadata = buildSpanishPageMetadata({
 });
 
 export default function SpanishHome() {
-  const posts = getAllPosts("es").slice(0, 4);
+  const posts = getAllPosts("es")
+    .filter((p) => !isGuideCategory(p.category))
+    .slice(0, 4);
 
   return (
     <>
@@ -52,37 +54,32 @@ export default function SpanishHome() {
             {s.home.heading}
           </h1>
           <p className="mt-6 text-lg text-muted max-w-xl leading-relaxed">{s.home.intro}</p>
-        </div>
-      </section>
-
-      <section className="border-b border-line bg-paper-dim">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-20">
-          <SectionHeading eyebrow={s.home.guidesEyebrow} title={s.home.guidesTitle} />
-          <div className="mt-8 grid gap-10 md:grid-cols-2">
-            {guides.map((g) => {
-              const t = s.guides[g.category as "buyers-guide" | "sellers-guide"];
-              return (
-                <Link
-                  key={g.category}
-                  href={g.esBasePath}
-                  className="group block border border-line bg-paper p-8 hover:border-ink transition-colors"
-                >
-                  <p className="label-tag label-tag--accent mb-3">{t.title}</p>
-                  <h3 className="text-2xl font-semibold tracking-tight mb-3">{t.heading}</h3>
-                  <p className="text-muted leading-relaxed mb-6">{t.intro}</p>
-                  <span className="inline-flex items-center gap-2 text-sm font-medium group-hover:text-kw-red">
-                    {s.home.openGuide} <ArrowRight size={14} />
-                  </span>
-                </Link>
-              );
-            })}
+          <div className="mt-9 flex flex-wrap gap-4">
+            <Link
+              href="/es/blog"
+              className="inline-flex items-center gap-2 border border-ink px-6 py-3 text-sm font-medium hover:bg-ink hover:text-paper transition-colors"
+            >
+              Ver el archivo <ArrowRight size={16} />
+            </Link>
+            <Link
+              href="/es/guia-del-comprador"
+              className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-muted hover:text-ink transition-colors"
+            >
+              ¿Va a comprar una casa aquí? Empiece aquí
+            </Link>
           </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-20">
-        <div className="mb-8">
-          <SectionHeading eyebrow={s.home.recentEyebrow} title={s.home.recentTitle} />
+        <div className="flex items-end justify-between gap-6 mb-8">
+          <SectionHeading eyebrow={s.home.recentEyebrow} title="Desde el archivo" />
+          <Link
+            href="/es/blog"
+            className="hidden sm:inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-kw-red shrink-0"
+          >
+            Ver todas las publicaciones <ArrowRight size={14} />
+          </Link>
         </div>
         {posts.length > 0 ? (
           <div>
@@ -97,7 +94,27 @@ export default function SpanishHome() {
         )}
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 sm:px-8 pb-16 sm:pb-20">
+      {/* Teasers: Buyer's Guide + Neighborhoods, same as the English home */}
+      <section className="border-t border-line bg-paper-dim">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-20 grid gap-10 md:grid-cols-2">
+          <TeaserCard
+            eyebrow="Guías"
+            title="Comprar una casa en el condado de Monterey"
+            description="Respuestas claras sobre ofertas, contingencias y todo lo que surge entre un open house y el día del cierre."
+            href="/es/guia-del-comprador"
+            cta="Abrir la guía"
+          />
+          <TeaserCard
+            eyebrow="Explorar"
+            title="Un mapa de las historias del condado"
+            description="Cada pueblo tiene una razón para lucir como luce. Explore el mapa para encontrar la historia detrás de cada uno."
+            href="/es/vecindarios"
+            cta="Ver el mapa"
+          />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-20">
         <div className="border border-line p-8 sm:p-12 flex flex-col sm:flex-row sm:items-center gap-8 justify-between">
           <div>
             <p className="label-tag label-tag--accent mb-3">{s.home.ctaEyebrow}</p>
@@ -114,5 +131,30 @@ export default function SpanishHome() {
         </div>
       </section>
     </>
+  );
+}
+
+function TeaserCard({
+  eyebrow,
+  title,
+  description,
+  href,
+  cta,
+}: {
+  eyebrow: string;
+  title: string;
+  description: string;
+  href: string;
+  cta: string;
+}) {
+  return (
+    <Link href={href} className="group block border border-line bg-paper p-8 hover:border-ink transition-colors">
+      <p className="label-tag label-tag--accent mb-3">{eyebrow}</p>
+      <h3 className="text-2xl font-semibold tracking-tight mb-3">{title}</h3>
+      <p className="text-muted leading-relaxed mb-6">{description}</p>
+      <span className="inline-flex items-center gap-2 text-sm font-medium group-hover:text-kw-red">
+        {cta} <ArrowRight size={14} />
+      </span>
+    </Link>
   );
 }

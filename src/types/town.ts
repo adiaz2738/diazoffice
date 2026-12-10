@@ -4,6 +4,7 @@ export type TownFrontmatter = {
   seoDescription: string;
   shortAnswer: string; // 2-3 sentence direct answer under the title
   status: "draft" | "published";
+  translationOf?: string; // Spanish files only: the English town slug (same as the file's slug)
   date: string; // ISO, first published
   updated?: string; // ISO, set when facts or stats are refreshed
   keyFacts?: { label: string; value: string }[]; // practical facts grid (city/county, water, schools by name, commute)

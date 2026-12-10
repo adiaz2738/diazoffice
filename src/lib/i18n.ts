@@ -342,8 +342,14 @@ export const strings: Record<Lang, Strings> = {
     nav: [
       { label: "Guía del comprador", href: "/es/guia-del-comprador" },
       { label: "Guía del vendedor", href: "/es/guia-del-vendedor" },
+      { label: "Vecindarios", href: "/es/vecindarios" },
+      { label: "Videos", href: "/es/videos" },
+      { label: "Sobre mí", href: "/es/sobre-mi" },
     ],
-    footerExtraNav: [],
+    footerExtraNav: [
+      { label: "Propiedades", href: "/es/propiedades" },
+      { label: "Preguntas frecuentes", href: "/es/preguntas-frecuentes" },
+    ],
     header: { contact: "Contacto", openMenu: "Abrir menú", closeMenu: "Cerrar menú" },
     footer: {
       explore: "Explorar",

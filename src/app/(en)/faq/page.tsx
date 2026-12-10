@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { faqs, stripMarkdownLinks } from "@/lib/faq-data";
+import { staticPageAlternates } from "@/lib/alternates";
 
 export const metadata: Metadata = {
   title: "FAQ",
   description:
     "Answers to common questions about buying and selling real estate in Monterey County with Anthony Diaz.",
+  alternates: staticPageAlternates("en", "/faq"),
 };
 
 // Answers may contain markdown links like [text](/path). Render them as internal links.
