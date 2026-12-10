@@ -168,6 +168,13 @@ then funnel readers into the contact and newsletter forms (DashTrackr CRM).
   `npm run indexnow` from your own machine (pages changed in the last 3 days, by sitemap
   lastmod), `-- --since YYYY-MM-DD`, `-- --all`, or `-- --dry-run`. Expect 200 or 202.
   The Cowork/cloud shells can't reach the live site or api.indexnow.org, so run it locally.
+- Town pages (`/neighborhoods/<slug>`, content in `src/content/towns/`, numbers in
+  `src/lib/town-market-data.ts`): 13 towns as of Dec 10, 2026. Numbers come from a Matrix
+  Residential search of individual sold listings (COE window) plus an Active search, with the
+  method written at the top of the data file. Prunedale uses MLS Area 57 minus Moss Landing,
+  Carmel-by-the-Sea uses ZIP 93921. Groups under 5 sales are hidden. Refresh quarterly (next:
+  early March 2027 with Dec-Feb data), bumping `pulled` and each page's `updated`; consider monthly
+  for Salinas, Monterey and Seaside once traffic justifies it.
 - Every page sets a www canonical: posts and town pages through their metadata helpers,
   static pages through `alternates.canonical` (checked live Dec 10 against all sitemap URLs).
 

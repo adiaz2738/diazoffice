@@ -71,4 +71,52 @@ export const neighborhoods: Neighborhood[] = [
     blurb:
       "Salad Bowl of the World, and Ohlone land long before that. The valley's agricultural story starts here.",
   },
+  {
+    slug: "prunedale",
+    name: "Prunedale",
+    lat: 36.7758,
+    lng: -121.6697,
+    blurb:
+      "Rolling North County hills between Salinas and Watsonville, with homes on bigger lots and plenty of oak trees.",
+  },
+  {
+    slug: "del-rey-oaks",
+    name: "Del Rey Oaks",
+    lat: 36.5933,
+    lng: -121.835,
+    blurb:
+      "A small, mostly residential city tucked between Monterey and Seaside.",
+  },
+  {
+    slug: "carmel-valley",
+    name: "Carmel Valley",
+    lat: 36.4797,
+    lng: -121.7322,
+    blurb:
+      "Sunnier and warmer than the coast, from neighborhoods near the mouth of the valley to ranches past the Village.",
+  },
+  {
+    slug: "pebble-beach",
+    name: "Pebble Beach",
+    lat: 36.5689,
+    lng: -121.9466,
+    blurb:
+      "The Del Monte Forest: 17-Mile Drive, the golf courses, and mostly larger homes on bigger lots.",
+  },
+  {
+    slug: "soledad",
+    name: "Soledad",
+    lat: 36.4247,
+    lng: -121.3263,
+    blurb:
+      "A Salinas Valley town named for the 1791 mission, and the gateway to the west side of Pinnacles National Park.",
+  },
+  {
+    slug: "king-city",
+    name: "King City",
+    lat: 36.2128,
+    lng: -121.1261,
+    blurb:
+      "The South County hub on Highway 101, surrounded by farmland, vineyards and ranches.",
+  },
 ];
