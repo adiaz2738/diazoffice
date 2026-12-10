@@ -3,6 +3,7 @@ import { getAllPosts, getEnglishTranslation } from "@/lib/posts";
 import { getPostPath } from "@/lib/guides";
 import { getStaticPagePairs, hreflangLanguages } from "@/lib/alternates";
 import { siteConfig } from "@/lib/site-config";
+import { getAllTowns } from "@/lib/towns";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const englishOnly = ["/blog", "/neighborhoods", "/videos", "/about", "/listings"];
@@ -54,5 +55,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       : entry;
   });
 
-  return [...pairedStatic, ...staticRoutes, ...postRoutesWithAlternates, ...spanishRoutes];
+  const townRoutes = getAllTowns().map((t) => ({
+    url: abs(`/neighborhoods/${t.slug}`),
+    lastModified: new Date(t.updated ?? t.date),
+  }));
+
+  return [...pairedStatic, ...staticRoutes, ...townRoutes, ...postRoutesWithAlternates, ...spanishRoutes];
 }

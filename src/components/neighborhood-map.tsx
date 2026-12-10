@@ -44,6 +44,11 @@ export function NeighborhoodMap({ neighborhoods }: { neighborhoods: Neighborhood
           <Popup>
             <p className="font-semibold mb-1">{n.name}</p>
             <p className="text-sm mb-2">{n.blurb}</p>
+            {n.hasTownPage && (
+              <p className="mb-1">
+                <Link href={`/neighborhoods/${n.slug}`}>Homes and prices →</Link>
+              </p>
+            )}
             {n.historySlug && (
               <Link href={`/blog/${n.historySlug}`}>Read the history →</Link>
             )}
