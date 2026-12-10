@@ -119,4 +119,28 @@ export const neighborhoods: Neighborhood[] = [
     blurb:
       "The South County hub on Highway 101, surrounded by farmland, vineyards and ranches.",
   },
+  {
+    slug: "greenfield",
+    name: "Greenfield",
+    lat: 36.3208,
+    lng: -121.2439,
+    blurb:
+      "A Salinas Valley city between Soledad and King City, surrounded by farmland and vineyards.",
+  },
+  {
+    slug: "gonzales",
+    name: "Gonzales",
+    lat: 36.5066,
+    lng: -121.4444,
+    blurb:
+      "A small Salinas Valley city on Highway 101, about 15 miles south of Salinas.",
+  },
+  {
+    slug: "castroville",
+    name: "Castroville",
+    lat: 36.7658,
+    lng: -121.758,
+    blurb:
+      "The Artichoke Center of the World, a small unincorporated town near the mouth of the Salinas River.",
+  },
 ];
