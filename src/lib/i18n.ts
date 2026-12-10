@@ -38,6 +38,7 @@ type Strings = {
     explore: string;
     rights: string;
     kwDisclaimer: string;
+    review: string; // "Worked with me?" link to the Google review form
     newsletter: {
       heading: string;
       body: string;
@@ -160,6 +161,7 @@ export const strings: Record<Lang, Strings> = {
     footer: {
       explore: "Explore",
       rights: "All rights reserved.",
+      review: "Worked with me? Leave a Google review",
       kwDisclaimer:
         "Keller Williams Realty, Inc., a franchise company, is an Equal Opportunity Employer and supports the Fair Housing Act. Each Keller Williams® office is independently owned and operated.",
       newsletter: {
@@ -354,6 +356,7 @@ export const strings: Record<Lang, Strings> = {
     footer: {
       explore: "Explorar",
       rights: "Todos los derechos reservados.",
+      review: "¿Trabajó conmigo? Deje una reseña en Google",
       kwDisclaimer:
         "Keller Williams Realty, Inc., una empresa de franquicias, es un empleador que ofrece igualdad de oportunidades y apoya la Ley de Vivienda Justa (Fair Housing Act). Cada oficina de Keller Williams® es de propiedad y operación independientes.",
       newsletter: {

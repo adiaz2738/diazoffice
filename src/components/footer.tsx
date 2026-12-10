@@ -38,6 +38,14 @@ export function Footer({
             >
               {siteConfig.phone}
             </a>
+            <a
+              href={siteConfig.reviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 text-muted hover:text-kw-red"
+            >
+              {s.footer.review} →
+            </a>
           </div>
         </div>
 

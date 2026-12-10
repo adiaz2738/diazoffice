@@ -15,6 +15,8 @@ export const siteConfig = {
   // Profile URLs for the RealEstateAgent JSON-LD "sameAs". Paste in your own: Google Business
   // Profile, Zillow, Realtor.com, Keller Williams agent page, YouTube, LinkedIn, Facebook,
   // Instagram. Left empty on purpose, sameAs is omitted from the schema until this has entries.
+  // Google Business Profile "Ask for reviews" link. Only shown to people who say they worked with Anthony.
+  reviewUrl: "https://g.page/r/CSbIy6ERVpBtEBM/review",
   sameAs: [
     "https://maps.google.com/?cid=7894904780509399078", // Google Business Profile
   ] as string[],

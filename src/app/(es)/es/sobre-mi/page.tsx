@@ -98,6 +98,19 @@ export default function SobreMiPage() {
       </div>
 
       <p className="mt-6 text-sm text-muted">
+        ¿Ya trabajó conmigo? Una breve{" "}
+        <a
+          href={siteConfig.reviewUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline decoration-kw-red underline-offset-2 hover:text-kw-red"
+        >
+          reseña en Google
+        </a>{" "}
+        ayuda a otros compradores y vendedores a encontrarme, y leo cada una.
+      </p>
+
+      <p className="mt-3 text-sm text-muted">
         ¿Primero tiene una pregunta rápida?{" "}
         <Link
           href="/es/preguntas-frecuentes"

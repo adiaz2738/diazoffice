@@ -101,6 +101,19 @@ export default function AboutPage() {
       </div>
 
       <p className="mt-6 text-sm text-muted">
+        Already worked with me? A short{" "}
+        <a
+          href={siteConfig.reviewUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline decoration-kw-red underline-offset-2 hover:text-kw-red"
+        >
+          Google review
+        </a>{" "}
+        helps other buyers and sellers find me, and I read every one.
+      </p>
+
+      <p className="mt-3 text-sm text-muted">
         Have a quick question first?{" "}
         <Link href="/faq" className="underline decoration-kw-red underline-offset-2 hover:text-kw-red">
           Common questions
