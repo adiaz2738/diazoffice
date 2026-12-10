@@ -128,12 +128,12 @@ export const faqsEs: FaqEntry[] = [
   {
     question: "¿Cómo afectan las restricciones de agua la compra de una casa en la península?",
     answer:
-      "El uso del agua está regulado a nivel local, y las instalaciones de agua se revisan al momento de la venta. El [capítulo sobre agua y permisos](/buyers-guide/water-permits-local-rules) (en inglés por ahora) explica qué esperar.",
+      "El uso del agua está regulado a nivel local, y las instalaciones de agua se revisan al momento de la venta. El [capítulo sobre agua y permisos](/es/guia-del-comprador/agua-permisos-y-reglas-locales) explica qué esperar.",
   },
   {
     question: "¿El riesgo de incendios e inundaciones afecta el seguro de las casas en el condado de Monterey?",
     answer:
-      "Puede afectarlo. La cobertura y el costo varían según la propiedad, así que pida cotizaciones temprano. Vea el [capítulo sobre seguros](/buyers-guide/insurance-fire-flood) (en inglés por ahora).",
+      "Puede afectarlo. La cobertura y el costo varían según la propiedad, así que pida cotizaciones temprano. Vea el [capítulo sobre seguros](/es/guia-del-comprador/seguro-incendios-e-inundaciones).",
   },
   {
     question: "¿Cómo vendo mi casa en el condado de Monterey?",

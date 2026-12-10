@@ -3,7 +3,18 @@
 import { useState } from "react";
 import { Play } from "lucide-react";
 
-export function YoutubeEmbed({ youtubeId, title }: { youtubeId: string; title: string }) {
+/** `captions="es"` asks the player to turn captions on in Spanish and show its menus in Spanish.
+ *  It only shows Spanish if the video has a Spanish track (uploaded, or YouTube's auto-translate). */
+export function YoutubeEmbed({
+  youtubeId,
+  title,
+  captions,
+}: {
+  youtubeId: string;
+  title: string;
+  captions?: "es";
+}) {
+  const params = captions === "es" ? "&cc_load_policy=1&cc_lang_pref=es&hl=es" : "";
   const [playing, setPlaying] = useState(false);
 
   if (youtubeId.startsWith("REPLACE_")) {
@@ -19,7 +30,7 @@ export function YoutubeEmbed({ youtubeId, title }: { youtubeId: string; title: s
       <div className="aspect-video w-full">
         <iframe
           className="w-full h-full"
-          src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1`}
+          src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1${params}`}
           title={title}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
