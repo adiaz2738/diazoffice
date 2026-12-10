@@ -35,7 +35,7 @@ const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => ({
 }));
 
 const urls = entries
-  .filter((e) => e.loc && e.loc.startsWith(`https://${HOST}/`))
+  .filter((e) => e.loc && (e.loc === `https://${HOST}` || e.loc.startsWith(`https://${HOST}/`)))
   .filter((e) => !since || !e.lastmod || new Date(e.lastmod) >= since)
   .map((e) => e.loc);
 
