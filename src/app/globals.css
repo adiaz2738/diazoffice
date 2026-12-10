@@ -77,6 +77,8 @@ body {
   height: 100%;
   background: var(--color-paper-dim);
   font-family: var(--font-inter), sans-serif;
+  /* Keep Leaflet's internal z-indexes (400-1000) inside the map so it can't cover the sticky header. */
+  isolation: isolate;
 }
 
 .leaflet-popup-content-wrapper {
