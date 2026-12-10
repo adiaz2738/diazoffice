@@ -140,8 +140,29 @@ header and footer both read from it.
   the bottleneck instead of the content itself. The frontmatter schema was kept
   simple on purpose so it maps cleanly onto a future `posts` table if that happens.
 - Logo (see `logo-brief.md` — meant for a separate chat, not this codebase).
-- Domain: currently pointed at `diazoffice.com` in `src/lib/site-config.ts`
-  — update if a different domain gets used.
+- Domain: `siteConfig.url` is `https://www.diazoffice.com` (the bare domain redirects
+  to www). Canonicals, sitemap, hreflang and schema all build from it, so it must
+  match the domain Vercel serves.
+
+## Search visibility (audit Dec 10, 2026)
+
+Goal: show up in Google and AI answers (ChatGPT, Claude, Gemini) for local questions,
+then funnel readers into the contact and newsletter forms (DashTrackr CRM).
+
+- Full audit and strategy: project doc `claude/search-visibility-audit-2026-12.md`
+  (plus the audit Claude Doc it links). Keyword research: `claude/search-research-findings-2026-11.md`
+  and `claude/search-research-method.md`. Post rules: `claude/blog-post-requirements.md`.
+- Baseline: in no Google top 10 for 16 local searches; ChatGPT never named Anthony as
+  an agent; Search Console 89 impressions in the first 10 days; Bing 0.
+- Strategy: reviews and the Google Business Profile win "find me an agent" searches
+  (slow); content wins question searches (the main fight now). Spanish first, push
+  near-page-1 pages up, original MLS data on every town page, fill gaps (Prunedale,
+  Soledad, how to choose an agent), earn local links with history content, IndexNow.
+- Google Business Profile: "Anthony Diaz Realtor® - KW Coastal Estates" (Maps CID
+  7894904780509399078), listed in `siteConfig.sameAs`. Add every agent profile URL
+  (Zillow, Realtor.com, KW, LinkedIn, etc.) to `sameAs` as it's created.
+- Search Console property: URL-prefix `https://www.diazoffice.com/`. Rerun the audit
+  monthly (second Thursday) with the same searches.
 
 ## Working conventions
 
