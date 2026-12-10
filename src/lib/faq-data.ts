@@ -64,7 +64,7 @@ export const faqs: FaqEntry[] = [
   {
     question: "How do I sell my home in Monterey County?",
     answer:
-      "Start with the [Seller's Guide](/sellers-guide/start-here). It walks through pricing, preparing the home, disclosures, offers, and what you net at closing.",
+      "Start with the [Seller's Guide](/sellers-guide/sellers-start-here). It walks through pricing, preparing the home, disclosures, offers, and what you net at closing.",
   },
   {
     question: "Can I sell an inherited home or a home held in a trust?",

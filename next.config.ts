@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
         destination: "/blog/why-carmel-never-had-street-addresses",
         permanent: true,
       },
+      // The FAQ linked here; the Seller's Guide chapter 1 slug is sellers-start-here.
+      {
+        source: "/sellers-guide/start-here",
+        destination: "/sellers-guide/sellers-start-here",
+        permanent: true,
+      },
     ];
   },
   experimental: {
