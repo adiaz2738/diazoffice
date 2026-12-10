@@ -9,7 +9,8 @@
     "lint": "eslint",
     "og-image": "node scripts/generate-og-image.mjs",
     "photos": "node scripts/process-photos.mjs",
-    "photos:reset": "node scripts/reset-photos.mjs"
+    "photos:reset": "node scripts/reset-photos.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.2",

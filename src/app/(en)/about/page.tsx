@@ -7,6 +7,7 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "About",
   description: `About ${siteConfig.name}, a REALTOR® serving Monterey County.`,
+  alternates: { canonical: `${siteConfig.url}/about` },
 };
 
 export default function AboutPage() {

@@ -6,6 +6,7 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "Videos",
   description: "History and real estate videos from Monterey County.",
+  alternates: { canonical: `${siteConfig.url}/videos` },
 };
 
 export default function VideosPage() {

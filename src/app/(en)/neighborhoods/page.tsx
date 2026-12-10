@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/lib/site-config";
 import Link from "next/link";
 import { neighborhoods } from "@/lib/neighborhoods-data";
 import { NeighborhoodMapLoader } from "@/components/neighborhood-map-loader";
@@ -8,7 +9,8 @@ import { getTownBySlug } from "@/lib/towns";
 export const metadata: Metadata = {
   title: "Neighborhoods",
   description:
-    "An interactive map of Monterey County towns and neighborhoods, and the history behind each one.",
+    "Monterey County towns on a map: what homes sell for from MLS data, local rules to know, and the history behind each town.",
+  alternates: { canonical: `${siteConfig.url}/neighborhoods` },
 };
 
 export default function NeighborhoodsPage() {

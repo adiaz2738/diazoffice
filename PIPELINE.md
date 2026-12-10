@@ -1,5 +1,11 @@
 # Launch Pipeline
 
+## After every deploy (standing routine)
+
+- [ ] Wait for the Vercel deploy to finish, then run `npm run indexnow` so Bing recrawls the
+      changed pages (`-- --all` after site-wide changes). Expect "IndexNow responded 200" or 202.
+- [ ] New or refreshed post or town page? Turn it into a Google Business Profile post.
+
 Work top to bottom. Don't read past the current section until everything above
 it is checked off. That's the point of the buckets, not a suggestion.
 

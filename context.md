@@ -163,6 +163,13 @@ then funnel readers into the contact and newsletter forms (DashTrackr CRM).
   (Zillow, Realtor.com, KW, LinkedIn, etc.) to `sameAs` as it's created.
 - Search Console property: URL-prefix `https://www.diazoffice.com/`. Rerun the audit
   monthly (second Thursday) with the same searches.
+- IndexNow (Bing, Yandex, Seznam, Naver; Google doesn't use it): key file
+  `public/041155a577f6a435b41e4dd19b880844.txt` must stay deployed. After a deploy is live, run
+  `npm run indexnow` from your own machine (pages changed in the last 3 days, by sitemap
+  lastmod), `-- --since YYYY-MM-DD`, `-- --all`, or `-- --dry-run`. Expect 200 or 202.
+  The Cowork/cloud shells can't reach the live site or api.indexnow.org, so run it locally.
+- Every page sets a www canonical: posts and town pages through their metadata helpers,
+  static pages through `alternates.canonical` (checked live Dec 10 against all sitemap URLs).
 
 ## Working conventions
 
