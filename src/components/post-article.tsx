@@ -15,6 +15,8 @@ import { SeasideMapLoader } from "@/components/seaside-map-loader";
 import { AuthorBox, PostFaq, PostSignup, RelatedPosts } from "@/components/post-extras";
 import { getGuideByCategory, getPostPath } from "@/lib/guides";
 import { getRelatedPosts } from "@/lib/related-posts";
+import { getTownBySlug } from "@/lib/towns";
+import { townMarkets } from "@/lib/town-market-data";
 import { PostVideo } from "@/components/post-video";
 import { HistoryTimelinePostcards } from "@/components/history-timeline-postcards";
 import { Callout, KeyTakeaways, PostH2, PostToc, getPostHeadings } from "@/components/post-structure";
@@ -58,6 +60,9 @@ export function PostArticle({
     : { name: strings[lang].blog.navLabel, path: lang === "es" ? "/es/blog" : "/blog" };
   const showUpdated = Boolean(post.updated && post.updated > post.date);
   const related = getRelatedPosts(post, lang);
+  // History posts tied to a town link to that town's page (homes, prices, local facts).
+  const town = lang === "en" && post.neighborhood ? getTownBySlug(post.neighborhood) : null;
+  const townMarket = town ? townMarkets[town.slug] : undefined;
   const sameAs = [...new Set([siteConfig.social.youtube, ...siteConfig.sameAs].filter(Boolean))];
 
   const article = {
@@ -233,6 +238,23 @@ export function PostArticle({
             ))}
           </ul>
         </div>
+      )}
+
+      {town && (
+        <Link
+          href={`/neighborhoods/${town.slug}`}
+          className="group mt-14 block border border-line bg-paper-dim p-6"
+        >
+          <span className="label-tag">Living in {town.name} today</span>
+          <span className="mt-2 block text-lg font-semibold tracking-tight group-hover:text-kw-red transition-colors">
+            Homes, prices and local facts for {town.name} →
+          </span>
+          {townMarket && (
+            <span className="mt-1 block text-sm text-muted">
+              Median resale price about {townMarket.medianPrice >= 1_000_000 ? `$${(townMarket.medianPrice / 1_000_000).toFixed(2)}M` : `$${Math.round(townMarket.medianPrice / 1000)}K`}, {townMarket.window}, from MLS data.
+            </span>
+          )}
+        </Link>
       )}
 
       <PostSignup post={post} lang={lang} />
