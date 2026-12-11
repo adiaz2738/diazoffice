@@ -19,6 +19,10 @@ export const siteConfig = {
   reviewUrl: "https://g.page/r/CSbIy6ERVpBtEBM/review",
   sameAs: [
     "https://maps.google.com/?cid=7894904780509399078", // Google Business Profile
+    "https://www.zillow.com/profile/anthony%20diaz9", // Zillow agent profile
+    "https://www.youtube.com/@anthonydiaz6101",
+    "https://www.instagram.com/anthonydiazmedia/",
+    "https://www.linkedin.com/in/anthony-diaz-78554018a/",
   ] as string[],
   social: {
     youtube: "https://youtube.com/@anthonydiaz6101",
