@@ -118,7 +118,7 @@ export const faqsEs: FaqEntry[] = [
   {
     question: "¿Qué es la península de Monterey y qué pueblos incluye?",
     answer:
-      "La península normalmente incluye Carmel, Pacific Grove, Monterey y las comunidades cercanas. El capítulo [las áreas de un vistazo](/buyers-guide/areas-at-a-glance) (en inglés por ahora) las compara, y la página de [vecindarios](/es/vecindarios) tiene un mapa del condado.",
+      "La península normalmente incluye Carmel, Pacific Grove, Monterey y las comunidades cercanas. El capítulo [las áreas de un vistazo](/es/guia-del-comprador/las-areas-de-un-vistazo) las compara, y la página de [vecindarios](/es/vecindarios) tiene un mapa del condado.",
   },
   {
     question: "¿Cómo compro una casa en el condado de Monterey?",
