@@ -143,7 +143,7 @@ export const faqsEs: FaqEntry[] = [
   {
     question: "¿Puedo vender una casa heredada o una casa que está en un fideicomiso?",
     answer:
-      "Sí, pero los pasos son distintos a los de una venta normal. El [capítulo sobre casas heredadas y fideicomisos](/sellers-guide/inherited-homes-and-trusts) (en inglés por ahora) cubre lo básico. También debe hablar con un abogado.",
+      "Sí, pero los pasos son distintos a los de una venta normal. El [capítulo sobre casas heredadas y fideicomisos](/es/guia-del-vendedor/casas-heredadas-y-fideicomisos) cubre lo básico. También debe hablar con un abogado.",
   },
   {
     question: "¿Cómo me comunico con Anthony Diaz?",
