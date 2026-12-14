@@ -340,13 +340,13 @@ export const buyerContingencyOutcomes: SellerOutcome[] = [
     points: {
       en: [
         "The contingencies don't disappear on their own",
-        "You can send a Notice to Buyer to Perform",
-        "The buyer then has 2 days to act, or you can cancel in writing",
+        "Usually it's a paperwork delay, and I follow up with the buyer's agent",
+        "If there's no good reason, the contract has formal steps, and we decide together"
       ],
       es: [
         "Las contingencias no desaparecen solas",
-        "Usted puede enviar un Aviso al Comprador para Cumplir",
-        "El comprador tiene 2 días para actuar, o usted puede cancelar por escrito",
+        "Normalmente es un retraso en los papeles, y yo le doy seguimiento con el agente del comprador",
+        "Si no hay una buena razón, el contrato tiene pasos formales, y decidimos juntos"
       ],
     },
   },
