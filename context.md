@@ -85,6 +85,9 @@ coverImage?, seoDescription?, status (draft | published), sources? (string[])
   `/es/contacto`. Only Spanish content is listed; there is no English fallback inside `/es/`.
 - All interface text (both languages) is in `src/lib/i18n.ts`. hreflang/switch/sitemap pairing is in
   `src/lib/alternates.ts`; Spanish page logic is in `src/lib/es-pages.tsx`.
+- As of Dec 13, 2026, both guides are fully translated (8 buyer + 9 seller chapters). Seller ch. 1 is
+  `vendedores-empiece-aqui` because the buyer ch. 1 already uses `empiece-aqui` (route slug = file name).
+  Every change to an English guide chapter or post needs the same change in its Spanish twin.
 - `src/app/` has two root layouts, `(en)` and `(es)`, so `<html lang>` is right per section.
   New English routes go under `src/app/(en)/`. Unmatched URLs use `src/app/global-not-found.tsx`
   (needs `experimental.globalNotFound` in `next.config.ts`).
@@ -143,6 +146,22 @@ header and footer both read from it.
 - Domain: `siteConfig.url` is `https://www.diazoffice.com` (the bare domain redirects
   to www). Canonicals, sitemap, hreflang and schema all build from it, so it must
   match the domain Vercel serves.
+
+## Seller content build-out (Dec 13, 2026)
+
+Done so the seller side matches the buyer side and can feed a seller roadmap handout:
+- Ch. 4 (preparing-your-home): pre-listing inspection section, cost table (labeled estimates), prep
+  timeline, task-list checklist (`- [ ]`, renders via remark-gfm). Team covers photos/3D/floor plan/drone.
+- Ch. 5 (disclosures-and-local-requirements): city-by-city table, now including Del Rey Oaks and
+  Salinas (Residential Building Record Report, required before an agreement of sale, $74.81 for FY 26-27).
+- Ch. 6 (what-you-walk-away-with): sample net sheet from a real late-2025 net sheet (~$430K), commission
+  shown as "each 1% = $X" rather than a rate; Form 593 in plain terms.
+- Ch. 7 (offers-escrow-and-closing): seller escrow timeline table (Day 0 to closing), payoff/demand,
+  title issues, HOA documents (Civ. Code 4525/4530), prorations.
+- New seller posts (EN + ES): listing-agreement-california, online-home-value-estimates,
+  selling-your-home-military-orders, should-you-sell-now-or-wait.
+- Real-deal examples come from 914 Acosta Plaza (closed Jan 2026) and are anonymized as "a home I listed
+  last year": no address, names or town. Keep it that way.
 
 ## Search visibility (audit Dec 10, 2026)
 
