@@ -4,6 +4,7 @@ import { PostEntry } from "@/components/post-entry";
 import { videos } from "@/lib/videos-data";
 import { YoutubeEmbed } from "@/components/youtube-embed";
 import { staticPageAlternates } from "@/lib/alternates";
+import { BuyerRoadmapHubCard } from "@/components/buyer-roadmap";
 
 export const metadata: Metadata = {
   title: "Buyer's Guide",
@@ -26,6 +27,8 @@ export default function BuyersGuidePage() {
         Straight, no-fluff answers to the questions that actually come up, from your first
         offer to the walk-through before closing.
       </p>
+
+      <BuyerRoadmapHubCard lang="en" />
 
       {guideVideos.length > 0 && (
         <div className="mt-14 grid gap-8 sm:grid-cols-2">

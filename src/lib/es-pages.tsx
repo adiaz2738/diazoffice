@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PostArticle } from "@/components/post-article";
 import { PostEntry } from "@/components/post-entry";
+import { BuyerRoadmapHubCard } from "@/components/buyer-roadmap";
 import {
   getAdjacentChapters,
   getAllPosts,
@@ -80,6 +81,8 @@ export function GuideHub({ category }: { category: GuideCategory }) {
       <p className="label-tag label-tag--accent mb-3">{strings.es.guideEyebrow}</p>
       <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight max-w-2xl">{t.heading}</h1>
       <p className="mt-5 text-lg text-muted max-w-2xl leading-relaxed">{t.intro}</p>
+
+      {category === "buyers-guide" && <BuyerRoadmapHubCard lang="es" />}
 
       <div className="mt-16">
         {posts.length > 0 ? (
