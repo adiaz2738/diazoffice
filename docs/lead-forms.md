@@ -187,3 +187,11 @@ curl -i -X POST http://localhost:3000/api/contact \
 Only test against `localhost`. Don't POST test data at a real
 `CONTACT_WEBHOOK_URL` or a production Supabase project unless you intend to
 actually create that row/delivery.
+
+## Visit counts (DashTrackr analytics)
+
+On the first page of each visit (one per browser tab session), `components/visit-ping.tsx`
+sends `{ campaign? }` to `/api/visit`, which passes `{ "type": "visit", "campaign": "qr-oh-1205" }`
+to the same `CONTACT_WEBHOOK_URL` with the same secret. DashTrackr counts visits per day and
+campaign code; codes that start with `qr` are QR scans. Nothing else is sent: no IP, page,
+cookie, name or email. Known bots are skipped, and the route always answers 204.

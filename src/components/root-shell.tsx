@@ -1,5 +1,6 @@
 import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { VisitPing } from "@/components/visit-ping";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { siteConfig } from "@/lib/site-config";
@@ -45,6 +46,8 @@ export function RootShell({ lang, children }: { lang: Lang; children: React.Reac
         <Footer lang={lang} nav={getNav(lang)} />
         {/* Vercel Web Analytics: page views and referrers, no cookies. Enabled in the Vercel dashboard. */}
         <Analytics />
+        {/* One count-only ping per visit to DashTrackr (campaign code only), see /api/visit. */}
+        <VisitPing />
       </body>
     </html>
   );

@@ -11,7 +11,7 @@ const CAMPAIGN_KEY = "diazoffice:campaign";
  * and keeps the first one seen this visit in sessionStorage, so it survives
  * clicking from a landing page through to the contact page.
  */
-function readCampaign(): string | undefined {
+export function readCampaign(): string | undefined {
   try {
     const params = new URLSearchParams(window.location.search);
     const fromUrl = cleanCampaign(params.get("src") ?? params.get("utm_campaign") ?? undefined);
