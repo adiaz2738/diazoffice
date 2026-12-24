@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { getGuideChapters } from "@/lib/posts";
 import { PostEntry } from "@/components/post-entry";
 import { staticPageAlternates } from "@/lib/alternates";
+import { BuyerRoadmapHubCard } from "@/components/buyer-roadmap";
+import { sellerRoadmapCopy, sellerRoadmapPaths } from "@/lib/seller-roadmap-data";
 
 export const metadata: Metadata = {
   title: "Seller's Guide",
@@ -23,6 +25,8 @@ export default function SellersGuidePage() {
         What to know about selling a home in Monterey County, from pricing to the local rules
         that come up in escrow.
       </p>
+
+      <BuyerRoadmapHubCard lang="en" copy={sellerRoadmapCopy.en} href={sellerRoadmapPaths.en} />
 
       <div className="mt-16">
         {posts.length > 0 ? (

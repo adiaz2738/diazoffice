@@ -12,7 +12,7 @@ export const roadmapPdf = {
   es: "/handouts/hoja-de-ruta-del-comprador.pdf",
 } as const;
 
-type Stage = {
+export type Stage = {
   number: string;
   title: string;
   when: string;
@@ -21,7 +21,7 @@ type Stage = {
   chapter: { label: string; href: string };
 };
 
-type RoadmapCopy = {
+export type RoadmapCopy = {
   metaTitle: string;
   metaDescription: string;
   backToGuide: string;
@@ -37,8 +37,12 @@ type RoadmapCopy = {
   escrowTitle: string;
   escrowIntro: string;
   escrowSteps: { day: string; title: string; text: string }[];
+  /** Which escrow step gets the red highlight (default 3, the Day 17 step). */
+  escrowBigIndex?: number;
   calloutTitle: string;
   calloutText: string;
+  /** Optional boxes after the callout, e.g. the seller's "Your part during escrow". */
+  extras?: { title: string; items: string[]; note?: string }[];
   downloadTitle: string;
   downloadText: string;
   downloadButton: string;
@@ -148,7 +152,7 @@ export const roadmapCopy: Record<Lang, RoadmapCopy> = {
     ],
     calloutTitle: "Day 17 is the big one.",
     calloutText:
-      "While your contingencies are in place, you can cancel for an issue they cover (the home, the appraisal, the loan) and generally get your deposit back. Once you remove them, your deposit is at risk if you back out. I'll call you before every deadline, and we only remove a contingency when you're ready.",
+      "While your contingencies are in place, you can cancel for an issue they cover (the home, the appraisal, the loan) and generally get your deposit back. Once you remove them, your deposit is at risk if you back out. I'll call you before every deadline, and we only remove a contingency when it's time.",
     downloadTitle: "Want it on paper?",
     downloadText: "The same roadmap on two printable pages, with the offer choices and what you'll pay along the way.",
     downloadButton: "Download the printable version (PDF)",
@@ -256,7 +260,7 @@ export const roadmapCopy: Record<Lang, RoadmapCopy> = {
     ],
     calloutTitle: "El día 17 es el más importante.",
     calloutText:
-      "Mientras sus contingencias estén vigentes, puede cancelar por un problema que cubran (la casa, la tasación, el préstamo) y por lo general recuperar su depósito. Una vez que las retira, su depósito está en riesgo si se echa para atrás. Le llamaré antes de cada plazo, y solo retiramos una contingencia cuando usted esté listo.",
+      "Mientras sus contingencias estén vigentes, puede cancelar por un problema que cubran (la casa, la tasación, el préstamo) y por lo general recuperar su depósito. Una vez que las retira, su depósito está en riesgo si se echa para atrás. Le llamaré antes de cada plazo, y solo retiramos una contingencia cuando sea el momento.",
     downloadTitle: "¿La quiere en papel?",
     downloadText:
       "La misma hoja de ruta en dos páginas para imprimir, con las decisiones de su oferta y lo que pagará en el camino.",

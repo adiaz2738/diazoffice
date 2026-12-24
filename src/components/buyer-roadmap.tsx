@@ -1,15 +1,23 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Download } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
-import { roadmapCopy, roadmapPaths, roadmapPdf } from "@/lib/buyer-roadmap-data";
+import { roadmapCopy, roadmapPaths, roadmapPdf, type RoadmapCopy } from "@/lib/buyer-roadmap-data";
 import { SectionHeading } from "@/components/section-heading";
 
-/** Card linking to the roadmap, shown on the Buyer's Guide hub in both languages. */
-export function BuyerRoadmapHubCard({ lang = "en" }: { lang?: Lang }) {
-  const t = roadmapCopy[lang];
+/** Card linking to a roadmap, shown on a guide hub in both languages. Defaults to the buyer roadmap. */
+export function BuyerRoadmapHubCard({
+  lang = "en",
+  copy,
+  href,
+}: {
+  lang?: Lang;
+  copy?: RoadmapCopy;
+  href?: string;
+}) {
+  const t = copy ?? roadmapCopy[lang];
   return (
     <Link
-      href={roadmapPaths[lang]}
+      href={href ?? roadmapPaths[lang]}
       className="group mt-10 flex flex-col gap-4 border border-ink p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8 hover:bg-ink hover:text-paper transition-colors"
     >
       <div>
@@ -22,10 +30,18 @@ export function BuyerRoadmapHubCard({ lang = "en" }: { lang?: Lang }) {
   );
 }
 
-/** The buyer roadmap page body ("Your Road to Keys" + "Escrow at a Glance"). */
-export function BuyerRoadmap({ lang = "en" }: { lang?: Lang }) {
-  const t = roadmapCopy[lang];
-  const pdf = roadmapPdf[lang];
+/** A roadmap page body (four stages + "Escrow at a Glance"). Defaults to the buyer roadmap; the seller roadmap passes its own copy and PDF. */
+export function BuyerRoadmap({
+  lang = "en",
+  copy,
+  pdf: pdfOverride,
+}: {
+  lang?: Lang;
+  copy?: RoadmapCopy;
+  pdf?: string;
+}) {
+  const t = copy ?? roadmapCopy[lang];
+  const pdf = pdfOverride ?? roadmapPdf[lang];
 
   return (
     <div className="mx-auto max-w-5xl px-5 sm:px-8 py-12 sm:py-20">
@@ -77,7 +93,7 @@ export function BuyerRoadmap({ lang = "en" }: { lang?: Lang }) {
 
         <ol className="mt-8 grid border-l border-line sm:border-l-0 sm:grid-cols-3 lg:grid-cols-6">
           {t.escrowSteps.map((step, i) => {
-            const isBig = i === 3;
+            const isBig = i === (t.escrowBigIndex ?? 3);
             return (
               <li
                 key={step.day}
@@ -99,6 +115,17 @@ export function BuyerRoadmap({ lang = "en" }: { lang?: Lang }) {
           <p className="font-semibold tracking-tight">{t.calloutTitle}</p>
           <p className="mt-2 leading-relaxed text-ink/90">{t.calloutText}</p>
         </aside>
+
+        {t.extras && t.extras.length > 0 && (
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            {t.extras.map((box) => (
+              <div key={box.title} className="border border-line p-5 sm:p-6">
+                <RoadmapList label={box.title} items={box.items} />
+                {box.note && <p className="mt-4 text-sm text-muted leading-relaxed">{box.note}</p>}
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="mt-16 sm:mt-20 border border-line p-6 sm:p-10 text-center">

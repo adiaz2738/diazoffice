@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { PostArticle } from "@/components/post-article";
 import { PostEntry } from "@/components/post-entry";
 import { BuyerRoadmapHubCard } from "@/components/buyer-roadmap";
+import { sellerRoadmapCopy, sellerRoadmapPaths } from "@/lib/seller-roadmap-data";
 import {
   getAdjacentChapters,
   getAllPosts,
@@ -83,6 +84,9 @@ export function GuideHub({ category }: { category: GuideCategory }) {
       <p className="mt-5 text-lg text-muted max-w-2xl leading-relaxed">{t.intro}</p>
 
       {category === "buyers-guide" && <BuyerRoadmapHubCard lang="es" />}
+      {category === "sellers-guide" && (
+        <BuyerRoadmapHubCard lang="es" copy={sellerRoadmapCopy.es} href={sellerRoadmapPaths.es} />
+      )}
 
       <div className="mt-16">
         {posts.length > 0 ? (

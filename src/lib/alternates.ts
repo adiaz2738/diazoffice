@@ -5,6 +5,7 @@ import { siteConfig } from "@/lib/site-config";
 import { strings, type Lang } from "@/lib/i18n";
 import { getAllTowns, getTownBySlug } from "@/lib/towns";
 import { roadmapPaths } from "@/lib/buyer-roadmap-data";
+import { sellerRoadmapPaths } from "@/lib/seller-roadmap-data";
 
 /** English path <-> Spanish path for pages that always exist in both languages. */
 const corePagePairs: { en: string; es: string }[] = [
@@ -17,6 +18,7 @@ const corePagePairs: { en: string; es: string }[] = [
   { en: "/listings", es: "/es/propiedades" },
   ...guides.map((g) => ({ en: g.basePath, es: g.esBasePath })),
   { en: roadmapPaths.en, es: roadmapPaths.es },
+  { en: sellerRoadmapPaths.en, es: sellerRoadmapPaths.es },
 ];
 
 /** True when at least one non-guide Spanish post is visible, i.e. /es/blog has something to list. */
