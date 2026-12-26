@@ -10,6 +10,7 @@ DashTrackr's code and notes are in the private repo `adiaz2738/production-tracke
 |---|---|
 | The contact and newsletter forms, visit counts, and what they send | `docs/lead-forms.md` here |
 | Designing an email that DashTrackr will send | `docs/diazoffice/email-templates.md` in DashTrackr |
+| The email templates that exist, when each is sent, and how to rebuild them | `email-templates.md` here |
 | `?src=` codes on QR codes, social links and emails | `docs/diazoffice/campaign-codes.md` in DashTrackr |
 | What DashTrackr is waiting on from this site | `docs/diazoffice/needs.md` in DashTrackr |
 | What this site is waiting on from DashTrackr | `needs.md` here |
@@ -21,7 +22,7 @@ DashTrackr's code and notes are in the private repo `adiaz2738/production-tracke
 | Form fields, allowed values and delivery | `src/lib/lead-fields.ts`, `src/lib/deliver-lead.ts` |
 | Visit ping | `src/components/visit-ping.tsx`, `src/app/api/visit/route.ts` |
 | Email signature page | `public/email/anthony-diaz-email-signature-hosted.html` |
-| HTML email templates | `public/email/<name>-<en or es>.html`, opens at `https://www.diazoffice.com/email/<name>-<en or es>.html` |
+| HTML email templates | `public/email/<name>-<en or es>.html`, opens at `https://www.diazoffice.com/email/<name>-<en or es>.html`. Built by `scripts/email/templates.py`; list in `email-templates.md` |
 | Images used in emails | `public/email/`, with a version in the name, such as `headshot-v1.png` |
 
 ## Working rules
