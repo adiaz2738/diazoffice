@@ -259,60 +259,69 @@ def net_sheet(lang):
                 [t["close"].format(l=link(t["path"], t["close_link"], src)), e(QUESTIONS[lang])])
 
 
-# ---------------------------------------------------------------- your escrow plan (fill-in blanks)
+# ---------------------------------------------------------------- your escrow plan (left blank on purpose)
+# For the offer stage: he goes through it with the buyer while writing the offer and fills in the
+# dates from that offer on the printed sheet. Once in escrow, the TC's timeline is their working copy.
+# No DashTrackr blanks: the lines stay empty in the email.
+BL = "________"
 ESCROW = {
  "en": dict(eyebrow="Your escrow, step by step", title="Your Escrow Plan",
-  intro="What happens now that your offer is accepted, with the dates from your contract. My transaction coordinator will also send you the official timeline.",
-  facts=[("Home", "{{home_address}}"), ("Closing", "{{closing_date}}")],
+  intro="What happens once your offer is accepted, with the dates and to-dos from your offer. We'll fill in your dates together as we write it. Once we're in escrow, my transaction coordinator sends you the official timeline.",
+  facts=[("Home", BL + BL), ("Accepted", BL), ("Closing", BL)], your_date="Your date",
   steps=[("Day 0", "Offer accepted. Escrow opens, and I send the contract to escrow and your lender.", "Tell your lender, and start insurance quotes."),
-         ("Within 3 business days", "Your deposit of {{deposit_amount}} goes to escrow.", "Call escrow at a number you know to confirm wiring instructions before you send it."),
+         ("Within 3 business days", "Your deposit of $" + BL + " goes to escrow.", "Call escrow at a number you know to confirm wiring instructions before you send it."),
          ("Days 1–10", "Inspections: home, plus any others we pick (pest, sewer, roof, chimney).", "Come to the home inspection if you can. Read the reports."),
          ("By day 7", "The seller sends disclosures and reports.", "Read and sign them. Mark anything you want to ask about."),
          ("Days 7–17", "Your lender orders the appraisal and works on final loan approval.", "Send your lender whatever they ask for the same day."),
-         ("{{contingency_date}}", "Contingency deadline. We decide together: move forward, ask for repairs or a credit, or cancel.", "Our call before the deadline. We remove contingencies in writing when it's time."),
+         ("Day ____", "Contingency deadline. We decide together: move forward, ask for repairs or a credit, or cancel.", "Our call before the deadline. We remove contingencies in writing when it's time."),
          ("~5 days before", "Loan documents signed with a notary, then a final walkthrough.", "Insurance in place. Wire your closing funds once escrow confirms by phone."),
          ("Closing", "The sale records with the county.", "Keys are yours.")],
   big=5, part="Your part:",
   callout_t="Your deadlines come from your contract.",
-  callout="17 days is the default for inspections, the appraisal and the loan, but your offer may have different days for each. Every deadline can only change in writing.",
+  callout="17 days is the default for inspections, the appraisal and the loan, but your offer may have different days for each. We write your real dates in, and every deadline can only change in writing.",
+  team_t="Your team", team=[("Me", "Anthony Diaz · (831) 383-3112"), ("Escrow officer", BL + BL), ("Lender", BL + BL), ("Inspector", BL + BL), ("Insurance", BL + BL)],
   keys_t="Until you have your keys", keys=[
     "No new credit. No new cards, car loans or furniture on credit.",
     "Check with your lender first. Before a job change or moving large amounts of money.",
     "Wire fraud is real. Escrow will never change wiring instructions by email. Always call them at a number you know before sending money.",
     "Keep paying your bills on time. Your lender may check your credit again before closing."],
   fine="This is a guide, not legal advice.",
-  close="For more on this stage, see {l}.", close_link="offers and closing", path="/buyers-guide/offers-and-closing"),
+  close="For more on offers and escrow, see {l}.", close_link="offers and closing", path="/buyers-guide/offers-and-closing"),
  "es": dict(eyebrow="Su escrow, paso a paso", title="Su plan de escrow",
-  intro="Lo que pasa ahora que aceptaron su oferta, con las fechas de su contrato. Mi coordinador de transacciones también le enviará el calendario oficial.",
-  facts=[("Casa", "{{home_address}}"), ("Cierre", "{{closing_date}}")],
+  intro="Lo que pasa cuando aceptan su oferta, con las fechas y pendientes de su oferta. Llenamos sus fechas juntos mientras la escribimos. Ya en escrow, mi coordinador de transacciones le envía el calendario oficial.",
+  facts=[("Casa", BL + BL), ("Aceptada", BL), ("Cierre", BL)], your_date="Su fecha",
   steps=[("Día 0", "Oferta aceptada. Se abre el escrow y envío el contrato al escrow y a su prestamista.", "Avise a su prestamista y empiece a pedir cotizaciones de seguro."),
-         ("En 3 días hábiles", "Su depósito de {{deposit_amount}} va al escrow.", "Llame al escrow a un número que conozca para confirmar las instrucciones."),
+         ("En 3 días hábiles", "Su depósito de $" + BL + " va al escrow.", "Llame al escrow a un número que conozca para confirmar las instrucciones."),
          ("Días 1–10", "Inspecciones: la casa y otras que escojamos (plagas, drenaje, techo, chimenea).", "Venga a la inspección si puede. Lea los reportes."),
          ("A más tardar día 7", "El vendedor envía sus divulgaciones y reportes.", "Léalos y fírmelos. Marque lo que quiera preguntar."),
          ("Días 7–17", "Su prestamista ordena el avalúo y trabaja en la aprobación final.", "Mándele a su prestamista lo que pida el mismo día."),
-         ("{{contingency_date}}", "Fecha límite de contingencias. Decidimos juntos: seguir, pedir reparaciones o un crédito, o cancelar.", "Hablamos antes de la fecha. Quitamos las contingencias por escrito cuando sea el momento."),
+         ("Día ____", "Fecha límite de contingencias. Decidimos juntos: seguir, pedir reparaciones o un crédito, o cancelar.", "Hablamos antes de la fecha. Quitamos las contingencias por escrito cuando sea el momento."),
          ("~5 días antes", "Firma de los documentos del préstamo con un notario y la inspección final.", "Seguro listo. Envíe sus fondos cuando el escrow lo confirme por teléfono."),
          ("Cierre", "La venta se registra en el condado.", "Las llaves son suyas.")],
   big=5, part="Lo que usted hace:",
   callout_t="Sus fechas límite vienen de su contrato.",
-  callout="17 días es lo normal para las inspecciones, el avalúo y el préstamo, pero su oferta puede tener otros días para cada una. Cualquier cambio tiene que ser por escrito.",
+  callout="17 días es lo normal para las inspecciones, el avalúo y el préstamo, pero su oferta puede tener otros días para cada una. Escribimos sus fechas reales, y cualquier cambio tiene que ser por escrito.",
+  team_t="Su equipo", team=[("Yo", "Anthony Diaz · (831) 383-3112"), ("Oficial de escrow", BL + BL), ("Prestamista", BL + BL), ("Inspector", BL + BL), ("Seguro", BL + BL)],
   keys_t="Hasta que tenga sus llaves", keys=[
     "Nada de crédito nuevo. Ni tarjetas, ni préstamos de carro, ni muebles a crédito.",
     "Consulte primero con su prestamista. Antes de cambiar de trabajo o mover cantidades grandes de dinero.",
     "Cuidado con el fraude. El escrow nunca cambia las instrucciones por correo. Llámeles a un número que conozca antes de enviar dinero.",
     "Siga pagando sus cuentas a tiempo. Su prestamista puede revisar su crédito otra vez antes del cierre."],
   fine="Esto es una guía, no asesoría legal.",
-  close="Para más sobre esta etapa, vea {l}.", close_link="ofertas y cierre", path="/es/guia-del-comprador/ofertas-y-cierre"),
+  close="Para más sobre ofertas y escrow, vea {l}.", close_link="ofertas y cierre", path="/es/guia-del-comprador/ofertas-y-cierre"),
 }
 
 
 def escrow_plan(lang):
     t = ESCROW[lang]; src = "email-escrow-plan"
-    facts = "".join(f'<tr><td style="padding:4px 0;font-family:{FONT};font-size:14px;color:{INK};"><span style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:{MUTED};">{e(k)}</span>&nbsp; <strong>{v}</strong></td></tr>' for k, v in t["facts"])
+    facts = "".join(f'<tr><td style="padding:4px 0;font-family:{FONT};font-size:14px;color:{INK};"><span style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:{MUTED};">{e(k)}</span>&nbsp; {e(v)}</td></tr>' for k, v in t["facts"])
     facts = f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 12px 0;">{facts}</table>'
-    steps = rows([(e(w), f'<strong>{e(a)}</strong><br><span style="color:{MUTED};">{e(t["part"])}</span> {e(b)}') for w, a, b in t["steps"]], big=t["big"])
+    yd = f'<br><span style="font-weight:400;letter-spacing:0;text-transform:none;color:{MUTED};">{e(t["your_date"])}:<br>{BL}</span>'
+    steps = rows([(e(w) + yd, f'<strong>{e(a)}</strong><br><span style="color:{MUTED};">{e(t["part"])}</span> {e(b)}') for w, a, b in t["steps"]], big=t["big"])
+    team = rows([(e(k), e(v)) for k, v in t["team"]], left=130)
+    team = f'<p style="margin:8px 0 6px 0;">{label(t["team_t"], RED)}</p>' + team
     blocks = [header(t["eyebrow"], t["title"], e(t["intro"])),
-              facts + steps + callout(t["callout_t"], e(t["callout"])) + box(t["keys_t"], [lead(i) for i in t["keys"]]) + small(e(t["fine"]))]
+              facts + steps + callout(t["callout_t"], e(t["callout"])) + team + box(t["keys_t"], [lead(i) for i in t["keys"]]) + small(e(t["fine"]))]
     return page(lang, t["title"], GREET[lang], blocks,
                 [t["close"].format(l=link(t["path"], t["close_link"], src)), e(QUESTIONS[lang])])
 
